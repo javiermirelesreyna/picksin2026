@@ -555,6 +555,44 @@
       plural(GZ.patas.length, 'selección', 'selecciones'), '#/green', 'Armar');
     refrescarSeleccion();
   }
+  /* Guardados (Javier, 28/11/2026: "quiero que este en Del dia una opcion que diga Guardados y aunque corra ciclos o ya
+     se hayan jugado no se borren hasta que yo los quite"): picks apartados para despues, en este telefono, con el pick
+     completo y el momio que se vio al guardarlo. Se apartan con 🔖 en cualquier pick o desde la jugada (🔖 junto a ✕);
+     ningun ciclo ni actualizacion los toca y solo se quitan a mano. */
+  var GUARD = leerGuard();
+  function leerGuard() {
+    var d = null;
+    try { d = JSON.parse(ls('picksin.guardados') || '[]'); } catch (e) { d = []; }
+    return Array.isArray(d) ? d.filter(function (x) { return x && x.id && x.pick; }) : [];
+  }
+  function guardarGuard() { ls('picksin.guardados', JSON.stringify(GUARD)); }
+  function enGuardados(pid) { return GUARD.filter(function (x) { return x.id === pid; })[0] || null; }
+  function apartar(pid) {
+    var r = REG[pid];
+    if (!r || !Editor.activo) { return; }
+    var ya = enGuardados(pid);
+    if (ya) {
+      GUARD = GUARD.filter(function (x) { return x !== ya; });
+      guardarGuard();
+      avisar('Lo quitaste de tus guardados.');
+    } else {
+      var reg = registro(pid, r), m = momioVisto(r);
+      reg.por = [Editor.persona];
+      if (r.pick.just) { reg.just = r.pick.just; }
+      GUARD.push({ id: pid, pick: reg, signo: m ? m.signo : '-', momio: m ? m.momio : '', guardado: new Date().toISOString() });
+      guardarGuard();
+      avisar('🔖 Guardado para después · ' + plural(GUARD.length, 'pick guardado', 'picks guardados'), '#/green?ver=guardados', 'Ver');
+    }
+    refrescarSeleccion();
+  }
+  function botonGuardar(pid, p, o) {
+    if (!Editor.activo || o.escoger === false) { return ''; }
+    var g = !!enGuardados(pid);
+    if (!g && cerrado(p, o.auditada)) { return ''; }
+    var t = g ? 'Quitar de tus guardados' : 'Guardar para después';
+    return '<button type="button" class="btn-guarda' + (g ? ' si' : '') + '" data-accion="guardar-pick" data-gpid="' + esc(pid) + '" aria-pressed="' + g +
+      '" aria-label="' + t + '" title="' + t + '">🔖</button>';
+  }
   /* Pagina 2.5 (06/11/2026): el boleto, como en una app de apuestas. En modo editor, abajo y en todas las secciones
      menos "Del dia": la jugada que se esta armando o, si ya se guardo, el recordatorio de compartirla */
   function pintarBoleto() {
@@ -585,6 +623,8 @@
       if (s) { s.outerHTML = sello(e); }
       var b = el.querySelector('button[data-pid], .btn-escoger, .btn-mini');
       if (b && r) { b.outerHTML = botonEscoger(pid, r.pick, r.o, el.tagName === 'LI' || el.hasAttribute('data-compacto')); }
+      var bg = el.querySelector('.btn-guarda');
+      if (bg && r) { bg.outerHTML = botonGuardar(pid, r.pick, r.o); }
     });
     var bloque = $('#s-escogidos');
     if (bloque && bloque.getAttribute('data-archivo') && REG.__doc) { bloque.innerHTML = bloqueEscogidosLiga(REG.__doc); }
@@ -696,13 +736,13 @@
     return '<article class="pick' + (sel ? ' es-escogido' : '') + (res ? ' r-' + esc(res[0]) : '') + '" data-pid="' + esc(pid) + '">' +
       (o.cabecera || '') + cab + cuerpo + chipsPick(p, o) +
       (p.aviso ? '<p class="nota-pick">⚠️ ' + esc(p.aviso) + '</p>' : '') +
-      bloqueResultado(res) + botonEscoger(pid, p, o, false) + '</article>';
+      bloqueResultado(res) + '<div class="pick-acciones">' + botonEscoger(pid, p, o, false) + botonGuardar(pid, p, o) + '</div></article>';
   }
   function fila(p, o) {
     var pid = registrar(p, o), sel = enJugada(pid), res = o.resultado;
     return '<li class="fila' + (sel ? ' es-escogido' : '') + (res ? ' r-' + esc(res[0]) : '') + '" data-pid="' + esc(pid) + '">' +
       '<span class="m">' + mkHTML(p, o.doc) + barraP(p) + '</span>' +
-      '<span class="fila-fin">' + sello(sel) + cuota(p, p.americano) + botonEscoger(pid, p, o, true) + '</span>' +
+      '<span class="fila-fin">' + sello(sel) + cuota(p, p.americano) + botonGuardar(pid, p, o) + botonEscoger(pid, p, o, true) + '</span>' +
       '<span class="pt">' + esc(p.partido) + ' · <span class="dia">📅 ' + esc(cuando(p)) + '</span>' +
       (p.respaldo ? ' · ⚖️ ' + esc(p.respaldo) : '') + (chipMomio(p) ? ' ' + chipMomio(p) : '') +
       (Editor.activo && p.sin_momio ? ' <span class="chip neutro" title="Playdoit todavía no lo publica">⏳ Sin momio</span>' : '') + '</span>' +
@@ -727,7 +767,7 @@
     return '<li class="fila renglon' + (sel ? ' es-escogido' : '') + (res ? ' r-' + esc(res[0]) : '') + (o.sinSello ? ' sin-sello' : '') +
       (o.irA ? ' con-ir' : '') + '" data-pid="' + esc(pid) + '"' + (o.irA ? ' data-ir="' + esc(o.irA) + '"' : '') + '><span class="m">' + mkHTML(p, o.doc) + barraP(p) + '</span>' +
       '<span class="fila-fin">' + cuota(p, o.momio !== undefined ? o.momio : (p.americano || (typeof p.momio === 'number' && p.momio > 1 ? americano(p.momio) : ''))) +
-      botonEscoger(pid, p, o, true) + '</span>' +
+      botonGuardar(pid, p, o) + botonEscoger(pid, p, o, true) + '</span>' +
       '<span class="pt">' + sello(sel) + (o.sub || '') + '</span>' +
       (res && ESTADO[res[0]] && res[0] !== 'pendiente' && res[0] !== 'por_auditar'
         ? '<span class="det">' + ESTADO[res[0]].t + (res[1] ? ': ' + esc(res[1]) : '') + '</span>' : '') + '</li>';
@@ -1023,6 +1063,7 @@
         var escProx = escDia.filter(function (p) { return !empezado(p); }), escEmp = escDia.filter(empezado);
         var renE = function (p) { return renglonEscogido(p, null, {}); };
         h += '<h2><span class="emoji">🎟️</span>En tu jugada ' + (dia === h0 ? 'de hoy' : 'del ' + fCorta(dia)) + ' <span class="cuenta">' + escDia.length + '</span></h2>' +
+          (GUARD.length ? '<p class="criterio">🔖 Tienes <a href="#/green?ver=guardados">' + plural(GUARD.length, 'pick guardado', 'picks guardados') + '</a> para después.</p>' : '') +
           (escProx.length ? '<ul class="lista tabla-caja">' + escProx.map(renE).join('') + '</ul><p><a class="boton" href="#/green">🟢 Armar la jugada ›</a></p>'
             : escDia.length ? '<p class="criterio">Los de tu jugada de este día ya empezaron.</p>'
             : '<p class="criterio">Toca <b>＋</b> en cualquier pick de abajo o del análisis: se agrega a tu jugada de <a href="#/green">🟢 Del día</a> con su momio.</p>') +
@@ -3364,6 +3405,7 @@
     return '<li class="gz-pata gz-propia" data-id="' + esc(x.id) + '"><div class="gz-pata-cab">' +
       (GZ.patas.length > 1 ? '<span class="gz-num">' + (i + 1) + '</span>' : '') +
       '<div class="gz-pata-txt"><b>✍️ Selección propia</b><small data-gz-out="propia-sub">' + dep[0] + ' ' + esc(dep[1]) + '</small></div>' +
+      '<button type="button" class="gz-quitar gz-despues" data-accion="gz-para-despues" aria-label="Guardar para después" title="Guardar para después">🔖</button>' +
       '<button type="button" class="gz-quitar" data-accion="gz-quitar" aria-label="Quitar de la jugada">✕</button></div>' +
       '<div class="gz-form">' +
       campo('Deporte', lista('deporte', Object.keys(DEPORTES).map(function (k) { return [k, DEPORTES[k][0] + ' ' + DEPORTES[k][1]]; }))) +
@@ -3388,6 +3430,7 @@
     var p = x.pick, repetido = GZ.patas.filter(function (y) { return y.pick.partido === p.partido; }).length > 1;
     return '<li class="gz-pata" data-id="' + esc(x.id) + '"><div class="gz-pata-cab">' + (GZ.patas.length > 1 ? '<span class="gz-num">' + (i + 1) + '</span>' : '') +
       '<div class="gz-pata-txt"><b>' + mkHTML(p) + '</b><small>' + bandera(p.bandera) + ' ' + esc(p.partido) + ' · 📅 ' + esc(cuando(p)) + '</small></div>' +
+      '<button type="button" class="gz-quitar gz-despues" data-accion="gz-para-despues" aria-label="Guardar para después" title="Guardar para después">🔖</button>' +
       '<button type="button" class="gz-quitar" data-accion="gz-quitar" aria-label="Quitar de la jugada">✕</button></div>' +
       '<div class="gz-pata-datos"><label class="gz-campo"><span>' + (c.sgp ? 'Momio (opcional)' : 'Momio') + '</span>' + cajaMomio(x.signo, x.momio, 'data-gz="momio"', 'gz-signo') + '</label>' +
       (c.tipo === 'directas' ? '<label class="gz-campo"><span>Apuesta</span><span class="gz-caja"><i>$</i><input type="text" inputmode="decimal" autocomplete="off" ' +
@@ -3525,14 +3568,92 @@
       f.innerHTML = '🟢 ' + plural(GZ.patas.length, 'selección', 'selecciones') + ' · ver tu jugada ↓';
     }
   }
-  function vGreen() {
+  function tabsDelDia(ver) {
+    return '<nav class="gz-tabs dd-tabs" aria-label="Del día"><a href="#/green"' + (ver === 'jugada' ? ' aria-current="page"' : '') + '>🎟️ Tu jugada</a>' +
+      '<a href="#/green?ver=guardados"' + (ver === 'guardados' ? ' aria-current="page"' : '') + '>🔖 Guardados' +
+      (GUARD.length ? ' <span class="dd-n">' + GUARD.length + '</span>' : '') + '</a></nav>';
+  }
+  function vGreen(partes, q) {
     var cab = cabeceraGZ();
     if (!Editor.activo) { return pintar(cab + CANDADO, SECC.green[1]); }
     gzPicks = [];
     if (gzVigia) { gzVigia.disconnect(); gzVigia = null; }
-    pintar(cab + '<div class="gz gz-sola"><section class="gz-col gz-panel" id="gz-panel"></section></div>', SECC.green[1]);
+    if (q && q.get('ver') === 'guardados') { return vGuardados(cab + tabsDelDia('guardados')); }
+    pintar(cab + tabsDelDia('jugada') + '<div class="gz gz-sola"><section class="gz-col gz-panel" id="gz-panel"></section></div>', SECC.green[1]);
     pintarPanelGZ();
     return Promise.resolve();
+  }
+  /* la pestana Guardados: los que vienen, por dia del partido, y al final los que ya empezaron o se jugaron (con su
+     resultado de la auditoria); de cada uno el momio con que se guardo, el de ahora y si hoy esta en Top, Seguros o Valor */
+  function vGuardados(h) {
+    var conDoc = GUARD.filter(function (g) { return g.pick.sa && g.pick.archivo; });
+    var sas = unicos(conDoc.map(function (g) { return g.pick.sa; }));
+    var docs = unicos(conDoc.map(function (g) { return g.pick.sa + '|' + g.pick.archivo; }));
+    return Promise.all([topDeTops().catch(function () { return null; }), listasValor().catch(function () { return null; }),
+      Promise.all(sas.map(function (s) { return resultados(s).catch(function () { return null; }); })),
+      Promise.all(docs.map(function (k) { var y = k.split('|'); return docLiga(y[0], y[1]).catch(function () { return null; }); }))]).then(function (x) {
+      var ctx = { top: x[0], listas: x[1], mapas: {}, docs: {} };
+      sas.forEach(function (s, i) { ctx.mapas[s] = x[2][i] || {}; });
+      docs.forEach(function (k, i) { ctx.docs[k] = x[3][i]; });
+      if (!GUARD.length) {
+        return pintar(h + vacio('🔖', 'No tienes picks guardados. Toca 🔖 en cualquier pick, o 🔖 en una selección de tu jugada: se quedan aquí, ' +
+          'con su momio, hasta que tú los quites.'), SECC.green[1]);
+      }
+      var lista = GUARD.slice().sort(function (a, b) { return ordenPicks(a.pick, b.pick); });
+      var prox = lista.filter(function (g) { return !cerrado(g.pick, false); }), jug = lista.filter(function (g) { return cerrado(g.pick, false); }).reverse();
+      var grupo = function (arr) {
+        return unicos(arr.map(function (g) { return g.pick.fecha || ''; })).map(function (f) {
+          var del = arr.filter(function (g) { return (g.pick.fecha || '') === f; });
+          return '<div class="dia-cab">🗓️ ' + (f ? fLarga(f) : 'Fecha por confirmar') + '<span class="cuenta">' + plural(del.length, 'pick', 'picks') + '</span></div>' +
+            '<ul class="lista tabla-caja">' + del.map(function (g) { return renglonGuardado(g, ctx); }).join('') + '</ul>';
+        }).join('');
+      };
+      h += '<p class="criterio">Se quedan en este teléfono hasta que los quites, aunque corran ciclos o ya se hayan jugado. Toca uno para ver el ' +
+        'análisis de su partido; ＋ lo pasa a tu jugada y ✕ lo quita de aquí.</p>';
+      h += (prox.length ? '<h2><span class="emoji">🔖</span>Por jugarse <span class="cuenta">' + prox.length + '</span></h2>' + grupo(prox) : '') +
+        (jug.length ? '<h2><span class="emoji">🕓</span>Ya empezaron o se jugaron <span class="cuenta">' + jug.length + '</span></h2>' + grupo(jug) +
+          '<p><button type="button" class="boton secundario" data-accion="gz-g-limpiar">🧹 Quitar los que ya se jugaron</button></p>' : '');
+      pintar(h, SECC.green[1]);
+    });
+  }
+  function mismoPick(p) {
+    return function (r) { return r && r.archivo === p.archivo && r.partido === p.partido && r.mercado === p.mercado; };
+  }
+  function momioAhora(p, ctx) {
+    var dia = p.fecha, fuentes = [].concat(((ctx.top && ctx.top.dias) || {})[dia] || []);
+    ['seguros', 'valor'].forEach(function (k) { fuentes = fuentes.concat((((ctx.listas || {})[k] || {}).dias || {})[dia] || []); });
+    var r = fuentes.filter(mismoPick(p))[0];
+    if (r && (r.americano || r.momio > 1)) { return r.americano || americano(r.momio); }
+    var d = ctx.docs[p.sa + '|' + p.archivo];
+    var q = d ? todosLosPicks(d).filter(mismoPick({ archivo: p.archivo, partido: p.partido, mercado: p.mercado }))[0] ||
+      todosLosPicks(d).filter(function (y) { return y && y.partido === p.partido && y.mercado === p.mercado; })[0] : null;
+    return q && q.americano ? q.americano : '';
+  }
+  function listasHoy(p, ctx) {
+    var t = [], igual = function (y) { return y && y.archivo === p.archivo && y.partido === p.partido && y.mercado === p.mercado; };
+    if ((((ctx.top || {}).dias || {})[p.fecha] || []).some(igual)) { t.push('⭐ Top'); }
+    if ((((((ctx.listas || {}).seguros) || {}).dias || {})[p.fecha] || []).some(igual)) { t.push('🛡️ Seguros'); }
+    if ((((((ctx.listas || {}).valor) || {}).dias || {})[p.fecha] || []).some(igual)) { t.push('💎 Valor'); }
+    return t.length ? ' · <b>' + t.join(' · ') + '</b>' : '';
+  }
+  function renglonGuardado(g, ctx) {
+    var p = g.pick, empezo = !!cerrado(p, false), guard = g.momio ? (g.signo === '+' ? '+' : '-') + g.momio : '';
+    var act = empezo || p.manual ? '' : momioAhora(p, ctx);
+    var r = p.manual || !p.archivo || !p.sa ? null : ((ctx.mapas[p.sa] || {})[p.archivo] || {})[p.partido + '|' + p.mercado];
+    var est = r ? r[0] : empezo ? 'por_auditar' : 'pendiente';
+    var enJ = jugadaAbierta() && GZ.patas.some(function (y) { return y.id === g.id; });
+    var ir = !p.manual && p.archivo && p.sa ? urlPartido(docDe(p), p.partido) : '';
+    return '<li class="fila renglon guardado r-' + esc(est) + (ir ? ' con-ir' : '') + '"' + (ir ? ' data-ir="' + esc(ir) + '"' : '') + '>' +
+      '<span class="m">' + deporteDe(p)[0] + ' ' + mkHTML(p) + barraP(p) + '</span>' +
+      '<span class="fila-fin">' + cuota(p, act || guard) +
+      (empezo ? '' : '<button type="button" class="btn-mini' + (enJ ? ' mio' : '') + '" data-accion="gz-g-jugada" data-id="' + esc(g.id) + '"' +
+        (act ? ' data-mo="' + esc(act) + '"' : '') + ' aria-label="' + (enJ ? 'Quitar de tu jugada' : 'Pasar a tu jugada') + '">' + (enJ ? '✓' : '＋') + '</button>') +
+      '<button type="button" class="btn-mini g-quitar" data-accion="gz-g-quitar" data-id="' + esc(g.id) + '" aria-label="Quitar de tus guardados">✕</button></span>' +
+      '<span class="pt"><span class="cuando">🕐 ' + esc(p.hora || '—') + '</span> · ' + (p.bandera ? bandera(p.bandera) + ' ' : '') + esc(p.nombre || deporteDe(p)[1]) +
+      (p.partido ? ' · ' + esc(p.partido) : '') +
+      (guard ? ' · 🔖 guardado con <b>' + esc(guard) + '</b>' + (act && act !== guard ? ', ahora <b>' + esc(act) + '</b>' : '') : '') +
+      (empezo ? '' : listasHoy(p, ctx)) + '</span>' +
+      (r && ESTADO[r[0]] ? '<span class="det">' + ESTADO[r[0]].e + ' ' + ESTADO[r[0]].t + (r[1] ? ': ' + esc(r[1]) : '') + '</span>' : '') + '</li>';
   }
   function alternarGZ(id) {
     var ya = GZ.patas.filter(function (x) { return x.id === id; })[0];
@@ -4798,6 +4919,7 @@
     if (!t) { return; }
     var a = t.getAttribute('data-accion');
     if (a === 'escoger') { e.preventDefault(); alternar(t.getAttribute('data-pid')); }
+    else if (a === 'guardar-pick') { e.preventDefault(); apartar(t.getAttribute('data-gpid')); }
     else if (a === 'semana') { if (t.getAttribute('data-sem')) { location.hash = '#/' + t.getAttribute('data-seccion') + '/' + t.getAttribute('data-sem') + (t.getAttribute('data-q') || ''); } }
     else if (a === 'ir') {
       e.preventDefault();
@@ -4853,6 +4975,55 @@
       if (repBlob) { descargarUrl(repUrl, repNombre); } else { avisar('⏳ El reporte se está preparando: vuelve a tocar en un segundo.'); }
     }
     else if (a === 'gz-quitar') { x = pataDe(t); if (x) { alternarGZ(x.id); } }
+    else if (a === 'gz-para-despues') {
+      x = pataDe(t);
+      if (x) {
+        if (!enGuardados(x.id)) {
+          GUARD.push({ id: x.id, pick: copia(x.pick), signo: x.signo, momio: x.momio, manual: !!x.manual, guardado: new Date().toISOString() });
+          guardarGuard();
+        }
+        alternarGZ(x.id);
+        var tg = $('.dd-tabs a[href="#/green?ver=guardados"]');
+        if (tg) { tg.innerHTML = '🔖 Guardados <span class="dd-n">' + GUARD.length + '</span>'; }
+        avisar('🔖 Lo guardaste para después.', '#/green?ver=guardados', 'Ver guardados');
+      }
+    }
+    else if (a === 'gz-g-jugada') {
+      var g = enGuardados(t.getAttribute('data-id'));
+      if (g) {
+        var yaJ = GZ.patas.filter(function (y) { return y.id === g.id; })[0];
+        if (yaJ && jugadaAbierta()) {
+          GZ.patas = GZ.patas.filter(function (y) { return y !== yaJ; });
+          if (!GZ.patas.length) { GZ.hechos = null; GZ.ids = null; GZ.guardado = null; }
+          GZ.total = null; guardarGZ();
+          avisar('Lo quitaste de tu jugada (sigue en guardados).');
+        } else {
+          if (GZ.patas.length && guardadaGZ()) {
+            if (!confirm('Tu jugada anterior ya está guardada en el historial. ¿Empezar una nueva con este pick?')) { return; }
+            limpiarGZ();
+          }
+          var mo = /^([+\-])(\d+)$/.exec(t.getAttribute('data-mo') || ''), pata = { id: g.id, pick: copia(g.pick), signo: mo ? mo[1] : g.signo || '-',
+            momio: mo ? mo[2] : g.momio || '', apuesta: '' };
+          if (g.manual) { pata.manual = true; }
+          GZ.patas.push(pata);
+          GZ.patas.sort(function (a1, b1) { return ordenPicks(a1.pick, b1.pick); });
+          GZ.total = null; guardarGZ();
+          avisar('🎟️ A tu jugada · ' + plural(GZ.patas.length, 'selección', 'selecciones') + ' (sigue en guardados)', '#/green', 'Armar');
+        }
+        router(true);
+      }
+    }
+    else if (a === 'gz-g-quitar') {
+      GUARD = GUARD.filter(function (y) { return y.id !== t.getAttribute('data-id'); });
+      guardarGuard(); router(true);
+    }
+    else if (a === 'gz-g-limpiar') {
+      var jugados = GUARD.filter(function (y) { return cerrado(y.pick, false); });
+      if (jugados.length && confirm('¿Quitar de tus guardados ' + plural(jugados.length, 'pick que ya empezó o se jugó', 'picks que ya empezaron o se jugaron') + '?')) {
+        GUARD = GUARD.filter(function (y) { return !cerrado(y.pick, false); });
+        guardarGuard(); router(true);
+      }
+    }
     else if (a === 'gz-dia') {
       GZ.dia = t.getAttribute('data-dia');
       guardarGZ();

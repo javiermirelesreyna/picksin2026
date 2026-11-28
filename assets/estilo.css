@@ -1235,3 +1235,20 @@ details.pendientes > summary h2 { flex: 1; }
 details.pendientes > summary::after { content: "+"; color: var(--suave); font-weight: 400; font-size: 1.3rem; line-height: 1; }
 details.pendientes[open] > summary::after { content: "−"; }
 details.pendientes:not([open]) { padding-bottom: 2px; }
+
+/* Guardados en "Del dia" (28/11/2026) */
+.btn-guarda {
+  flex: none; width: 34px; height: 34px; border-radius: 10px; border: 1.5px solid var(--borde); background: var(--superficie);
+  font-size: 1rem; line-height: 1; cursor: pointer; filter: grayscale(1); opacity: .75;
+}
+.btn-guarda.si { filter: none; opacity: 1; border-color: #e0a100; background: #fff4cc; }
+.pick-acciones { display: flex; gap: 8px; align-items: stretch; }
+.pick-acciones .btn-escoger { flex: 1; }
+.pick-acciones .btn-guarda { width: 44px; height: auto; min-height: 40px; border-radius: 12px; }
+.dd-tabs { margin: 2px 0 14px; }
+.dd-n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; margin-left: 4px; border-radius: 999px;
+  background: #e0a100; color: #fff; font-size: .74rem; font-weight: 800; }
+.btn-mini.g-quitar { border-color: var(--borde); color: var(--suave); }
+.btn-mini.g-quitar:hover { background: var(--rojo-suave); color: var(--rojo-texto); border-color: #f1b4b4; }
+.gz-quitar.gz-despues { filter: grayscale(.2); }
+.gz-quitar.gz-despues:hover { background: #fff4cc; color: inherit; }
