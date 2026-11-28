@@ -1,6 +1,6 @@
 {
  "semana": "2026-11-26",
- "actualizado": "2026-11-28T17:01:32.346Z",
+ "actualizado": "2026-11-28T18:43:38.621Z",
  "selecciones": [
   {
    "id": "mwy8kkqp-bgro3n",
@@ -142,6 +142,36 @@
    "resultado": "ganada",
    "resuelto_por": "picksin",
    "resuelto": "2026-11-28T17:01:32.346Z"
+  },
+  {
+   "id": "mx0rdp88-cp7i4o",
+   "fecha": "2026-11-28",
+   "tipo": "directa",
+   "nivel": "fuerte",
+   "momio": "+105",
+   "dec": 2.05,
+   "apuesta": 1000,
+   "pago": 2050,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇪🇸",
+     "nombre": "LaLiga",
+     "partido": "Real Madrid vs Deportivo Alaves",
+     "mercado": "Under 3.5 Goles",
+     "fecha": "2026-11-28",
+     "hora": "14:00",
+     "momio": "+105",
+     "dec": 2.05,
+     "p": 0.625,
+     "archivo": "spain__laliga-j14",
+     "sa": "2026-11-26"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-11-28T18:43:38.621Z",
+   "resultado": null
   }
  ]
 }
