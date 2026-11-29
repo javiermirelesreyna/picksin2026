@@ -1,6 +1,6 @@
 {
  "semana": "2026-11-26",
- "actualizado": "2026-11-29T05:12:42.891Z",
+ "actualizado": "2026-11-29T18:32:28.283Z",
  "selecciones": [
   {
    "id": "mwy8kkqp-bgro3n",
@@ -206,6 +206,36 @@
    "resultado": "ganada",
    "resuelto_por": "picksin",
    "resuelto": "2026-11-29T05:12:42.891Z"
+  },
+  {
+   "id": "mx26f85p-58x6gc",
+   "fecha": "2026-11-29",
+   "tipo": "directa",
+   "nivel": "fuerte",
+   "momio": "-105",
+   "dec": 1.9524,
+   "apuesta": 1000,
+   "pago": 1952.381,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇵🇹",
+     "nombre": "Primeira Liga",
+     "partido": "FC Porto vs Sporting CP",
+     "mercado": "Under 6.5 Tarjetas",
+     "fecha": "2026-11-29",
+     "hora": "14:30",
+     "momio": "-105",
+     "dec": 1.9524,
+     "p": 0.753,
+     "archivo": "portugal__primeira-j12",
+     "sa": "2026-11-26"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-11-29T18:32:28.283Z",
+   "resultado": null
   }
  ]
 }
