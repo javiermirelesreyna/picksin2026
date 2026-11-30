@@ -1,6 +1,6 @@
 {
  "semana": "2026-11-26",
- "actualizado": "2026-11-30T19:38:45.833Z",
+ "actualizado": "2026-11-30T19:40:00.513Z",
  "selecciones": [
   {
    "id": "mwy8kkqp-bgro3n",
@@ -300,6 +300,51 @@
    "resultado": "ganada",
    "resuelto_por": "picksin",
    "resuelto": "2026-11-30T04:54:35.693Z"
+  },
+  {
+   "id": "mx3o9xow-3la77f",
+   "fecha": "2026-11-30",
+   "tipo": "parlay",
+   "nivel": "superfuerte",
+   "momio": "-113",
+   "dec": 1.8834,
+   "apuesta": 1000,
+   "pago": 1883.3729,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇪🇸",
+     "nombre": "LaLiga",
+     "partido": "Espanyol vs Getafe",
+     "mercado": "Espanyol gana Remates (1x2)",
+     "fecha": "2026-11-30",
+     "hora": "14:00",
+     "momio": "-234",
+     "dec": 1.4274,
+     "p": 0.809,
+     "archivo": "spain__laliga-j14",
+     "sa": "2026-11-26"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇵🇹",
+     "nombre": "Primeira Liga",
+     "partido": "Benfica vs Famalicao",
+     "mercado": "Under 4.5 Goles",
+     "fecha": "2026-11-30",
+     "hora": "14:15",
+     "momio": "-313",
+     "dec": 1.3195,
+     "p": 0.836,
+     "archivo": "portugal__primeira-j12",
+     "sa": "2026-11-26"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-11-30T19:40:00.513Z",
+   "resultado": null
   }
  ]
 }
