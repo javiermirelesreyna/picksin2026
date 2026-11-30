@@ -3181,8 +3181,8 @@
     return out;
   }
   /* una seleccion del SGP: la raya verde, el mercado y su momio si lo tiene (el partido ya va arriba) */
-  function filaSGP(c, p, y, raya) {
-    c.fillStyle = C.barra; redondo(c, 96.5, y, 7, 62, 3.5); c.fill();
+  function filaSGP(c, p, y, raya, sinBarra) {
+    if (!sinBarra) { c.fillStyle = C.barra; redondo(c, 96.5, y, 7, 62, 3.5); c.fill(); }
     if (p.momio) {
       var g = c.createLinearGradient(0, y - 1, 0, y + 60); g.addColorStop(0, C.azul[0]); g.addColorStop(1, C.azul[1]);
       c.fillStyle = g; redondo(c, 866, y - 1, 107, 61, 14); c.fill();
@@ -3238,14 +3238,17 @@
     D.picks.forEach(function (p) { var l = ligaDe(p); if (LIGA_CORTA[l] && lineaDos(c, p, l).mide(T2) > CABE2) { cortas[l] = true; } });
     if (arriba2) {                                            // SGP: el partido arriba y debajo sus selecciones
       partidoArriba(c, D.picks[0], py + 33, cortas);
-      D.picks.forEach(function (p, i) { filaSGP(c, p, f0 + i * PASO, i < n - 1); });
+      D.picks.forEach(function (p, i) { filaSGP(c, p, f0 + i * PASO, i < n - 1, true); });
+      c.fillStyle = C.barra; redondo(c, 96.5, f0, 7, (n - 1) * PASO + 62, 3.5); c.fill();   // una sola raya: es una sola apuesta (30/11/2026)
     } else if (bloques) {
       var yb = py + 33;
       bloques.forEach(function (b, bi) {
         if (!b.sgp) { fila(c, b.picks[0], yb, cortas); yb += 170; return; }
         partidoArriba(c, b.picks[0], yb, cortas, b.momio || '');
         yb += 98;
-        b.picks.forEach(function (p, j) { filaSGP(c, p, yb, j < b.picks.length - 1 || bi < bloques.length - 1); yb += 112; });
+        var y0 = yb;
+        b.picks.forEach(function (p, j) { filaSGP(c, p, yb, j < b.picks.length - 1 || bi < bloques.length - 1, true); yb += 112; });
+        c.fillStyle = C.barra; redondo(c, 96.5, y0, 7, (b.picks.length - 1) * 112 + 62, 3.5); c.fill();
       });
     } else {
       D.picks.forEach(function (p, i) { fila(c, p, f0 + i * PASO, cortas); });
@@ -3294,8 +3297,8 @@
      linea), la caja de momio, apuesta y total, y abajo su avatar y el logo negro de Green Zone. Medidas tomadas de su
      imagen; con mas de una seleccion el cuadro crece hacia abajo (170 px por cada una) y el fondo se estira parejo. */
   var FP_H = 1838, FP_PASO = 170, FP_ALTO = 0.88;          // la segunda linea: la de Green Zone, mas baja (su imagen)
-  function filaFree(c, p, y, cortas) {                     // y: donde empieza la raya verde
-    c.fillStyle = C.barra; redondo(c, 98, y, 11, 128, 5.5); c.fill();
+  function filaFree(c, p, y, cortas, sinRaya) {            // y: donde empieza la raya verde
+    if (!sinRaya) { c.fillStyle = C.barra; redondo(c, 98, y, 11, 128, 5.5); c.fill(); }
     if (p.momio) {
       var g = c.createLinearGradient(0, y + 12, 0, y + 112); g.addColorStop(0, C.azul[0]); g.addColorStop(1, C.azul[1]);
       c.fillStyle = g; redondo(c, 801, y + 12, 173, 100, 22); c.fill();
@@ -3338,7 +3341,14 @@
     c.fillStyle = '#ffffff'; redondo(c, 58, py, 968, pb - py, 60); c.fill();
     var cortas = {};
     D.picks.forEach(function (p) { var l = ligaDe(p); if (LIGA_CORTA[l] && lineaDos(c, p, l).mide(T2) > 656) { cortas[l] = true; } });
-    D.picks.forEach(function (p, i) { filaFree(c, p, py + 30 + i * FP_PASO, cortas); });
+    /* las del mismo SGP, con una sola raya verde de la primera a la ultima (van seguidas: mismo dia, hora y partido) */
+    var gruposF = D.sgp ? [{ idx: D.picks.map(function (p, i) { return i; }) }] : (D.grupos || []), enG = {};
+    gruposF.forEach(function (g) { g.idx.forEach(function (i) { enG[i] = true; }); });
+    D.picks.forEach(function (p, i) { filaFree(c, p, py + 30 + i * FP_PASO, cortas, !!enG[i]); });
+    gruposF.forEach(function (g) {
+      var a = Math.min.apply(null, g.idx), z = Math.max.apply(null, g.idx);
+      c.fillStyle = C.barra; redondo(c, 98, py + 30 + a * FP_PASO, 11, (z - a) * FP_PASO + 128, 5.5); c.fill();
+    });
     if (cols.length) {
       c.fillStyle = C.caja; redondo(c, 105, ty, 869, 100, 20); c.fill();
       var tres = cols.length === 3, cw = 869 / cols.length;
