@@ -1,6 +1,6 @@
 {
  "semana": "2026-11-26",
- "actualizado": "2026-11-29T23:11:06.329Z",
+ "actualizado": "2026-11-30T01:07:10.522Z",
  "selecciones": [
   {
    "id": "mwy8kkqp-bgro3n",
@@ -238,6 +238,66 @@
    "resultado": "ganada",
    "resuelto_por": "picksin",
    "resuelto": "2026-11-29T23:11:06.329Z"
+  },
+  {
+   "id": "mx2kit9o-3xr86a",
+   "fecha": "2026-11-29",
+   "tipo": "parlay",
+   "nivel": "fuerte",
+   "momio": "+112",
+   "dec": 2.12,
+   "apuesta": 1000,
+   "pago": 2120,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇲🇽",
+     "nombre": "Liga MX",
+     "partido": "Cruz Azul vs Club Leon",
+     "mercado": "Cruz Azul gana alguna mitad: Si",
+     "fecha": "2026-11-29",
+     "hora": "21:00",
+     "momio": "-275",
+     "dec": 1.3636,
+     "p": 0.709,
+     "archivo": "mexico__liga-mx-j19",
+     "sa": "2026-11-26"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇲🇽",
+     "nombre": "Liga MX",
+     "partido": "Cruz Azul vs Club Leon",
+     "mercado": "BTTS 1H No",
+     "fecha": "2026-11-29",
+     "hora": "21:00",
+     "momio": "-400",
+     "dec": 1.25,
+     "p": 0.814,
+     "archivo": "mexico__liga-mx-j19",
+     "sa": "2026-11-26"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇲🇽",
+     "nombre": "Liga MX",
+     "partido": "Cruz Azul vs Club Leon",
+     "mercado": "Over 7.5 Corners",
+     "fecha": "2026-11-29",
+     "hora": "21:00",
+     "momio": "-600",
+     "dec": 1.1667,
+     "p": 0.848,
+     "archivo": "mexico__liga-mx-j19",
+     "sa": "2026-11-26"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-11-30T01:07:10.522Z",
+   "resultado": null
   }
  ]
 }
