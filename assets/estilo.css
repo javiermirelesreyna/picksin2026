@@ -1252,3 +1252,11 @@ details.pendientes:not([open]) { padding-bottom: 2px; }
 .btn-mini.g-quitar:hover { background: var(--rojo-suave); color: var(--rojo-texto); border-color: #f1b4b4; }
 .gz-quitar.gz-despues { filter: grayscale(.2); }
 .gz-quitar.gz-despues:hover { background: #fff4cc; color: inherit; }
+
+/* parlay con SGP (30/11/2026): las selecciones del mismo partido juntas, con el momio del SGP */
+.gz-grupo { list-style: none; border: 1.5px dashed var(--verde); border-radius: 14px; padding: 10px 12px 8px; margin: 10px 0; background: var(--verde-suave); }
+.gz-grupo-cab { font-weight: 800; font-size: .92rem; color: var(--verde-texto); display: flex; gap: 8px; align-items: center; }
+.gz-grupo-cab .cuenta { margin-left: auto; font-weight: 600; color: var(--suave); font-size: .8rem; }
+.gz-grupo > .gz-patas { padding: 0; margin: 6px 0 4px; }
+.gz-grupo .gz-pata { background: var(--superficie); border-radius: 12px; padding: 8px 10px; margin: 6px 0; }
+.gz-grupo-momio { margin-top: 6px; }

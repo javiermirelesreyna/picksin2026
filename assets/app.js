@@ -2577,7 +2577,7 @@
     var st = estadoPend(s, mapas), sel = estadoSel(s, mapas), niv = NIVELES[s.nivel] || NIVELES.fuerte, neto = netoSel(s, sel.e);
     var puede = s.por === Editor.persona || Editor.persona === 'picksin', hora = s.creado ? horaMx(s.creado).split(' ').pop() : '';
     return '<article class="hs envio r-' + (st === 'jugarse' || st === 'auditoria' ? 'pendiente' : st) + '" data-sel="' + esc(s.id) + '" data-sem="' + esc(s._sem) + '">' +
-      '<div class="hs-cab"><b>' + (s.tipo === 'parlay' ? (sgpDe(s.patas) ? '🧩 SGP de ' : '🔗 Parlay de ') + s.patas.length : '🎯 Directa') + '</b>' +
+      '<div class="hs-cab"><b>' + (s.tipo === 'parlay' ? (sgpDe(s.patas) ? '🧩 SGP de ' : conSGP(s.patas) ? '🔗 Parlay con 🧩 SGP de ' : '🔗 Parlay de ') + s.patas.length : '🎯 Directa') + '</b>' +
       (nDia > 1 ? '<span class="chip neutro">' + iDia + ' de ' + nDia + ' del día</span>' : '') +
       '<span class="chip n-' + esc(s.nivel) + '">' + niv.e + ' ' + niv.t + '</span>' + (hora ? '<span class="chip neutro">📤 ' + esc(hora) + '</span>' : '') +
       persona(s.por) + '</div>' +
@@ -2699,7 +2699,7 @@
     return { patas: Array.isArray(d.patas) ? d.patas.filter(function (x) { return x && x.pick; }) : [],
       tipo: d.tipo === 'directas' ? 'directas' : 'parlay', total: d.total || null, apuesta: d.apuesta || '',
       nivel: NIVELES[d.nivel] ? d.nivel : 'fuerte', dia: d.dia == null ? null : d.dia, guardado: d.guardado || null, ids: d.ids || null,
-      hechos: d.hechos || null };
+      hechos: d.hechos || null, sgps: d.sgps && typeof d.sgps === 'object' ? d.sgps : {} };
   }
   function guardarGZ() { ls('picksin.green', JSON.stringify(GZ)); }
   function pataDe(el) {
@@ -2748,6 +2748,20 @@
     var ks = (patas || []).map(function (x) { return llavePartido(x.pick || x); });
     return ks.length > 1 && !!ks[0] && ks.every(function (k) { return k === ks[0]; });
   }
+  /* Parlay con SGP (Javier, 30/11/2026: "quiero hacer un parlay con un pick combinado y otro pick"): en un parlay que
+     mezcla partidos, las selecciones del mismo partido van juntas como un SGP con su propio momio (el que da Playdoit al
+     armarlo, GZ.sgps[partido]) y ese momio se multiplica con el de las demas selecciones */
+  function gruposSGP(patas) {
+    var g = {}, orden = [];
+    (patas || []).forEach(function (x, i) {
+      var k = llavePartido(x.pick || x);
+      if (!k) { return; }
+      if (!g[k]) { g[k] = []; orden.push(k); }
+      g[k].push(i);
+    });
+    return orden.filter(function (k) { return g[k].length > 1; }).map(function (k) { return { k: k, idx: g[k] }; });
+  }
+  function conSGP(patas) { return !sgpDe(patas) && gruposSGP(patas).length > 0; }
   function calcularGZ() {
     var P = GZ.patas, r = { tipo: P.length > 1 ? GZ.tipo : 'directa' };
     r.decs = P.map(function (x) { return decimalDe(x.signo, x.momio); });
@@ -2764,7 +2778,20 @@
       r.pago = suma('pago');
     } else {
       r.sgp = r.tipo === 'parlay' && sgpDe(P);
-      r.calculado = r.completos ? r.decs.reduce(function (a, b) { return a * b; }, 1) : null;
+      r.grupos = r.tipo === 'parlay' && !r.sgp ? gruposSGP(P) : [];
+      if (r.grupos.length) {
+        var enGrupo = {};
+        r.grupos.forEach(function (g) {
+          var s = (GZ.sgps || {})[g.k] || {};
+          g.dec = decimalDe(s.signo || '+', s.valor);
+          g.idx.forEach(function (i) { enGrupo[i] = true; });
+        });
+        var piezas = r.grupos.map(function (g) { return g.dec; }).concat(r.decs.filter(function (d, i) { return !enGrupo[i]; }));
+        r.completos = piezas.every(Boolean);
+        r.calculado = r.completos ? piezas.reduce(function (a, b) { return a * b; }, 1) : null;
+      } else {
+        r.calculado = r.completos ? r.decs.reduce(function (a, b) { return a * b; }, 1) : null;
+      }
       r.manual = r.tipo === 'parlay' && GZ.total ? decimalDe(GZ.total.signo, GZ.total.valor) : null;
       r.dec = r.sgp ? r.manual : r.manual || r.calculado;            // SGP: solo el que da Playdoit
       r.apuesta = monto(GZ.apuesta);
@@ -2853,8 +2880,10 @@
         var p = x.pick, eq = String(p.partido || '').split(' vs ');
         var hora = dia.varios && p.fecha ? DIAS_C[fecha(p.fecha).getUTCDay()].toUpperCase() + ' ' + (p.hora || '') : (p.hora || '');
         return { bandera: primeraBandera(p.bandera), deporte: deporteDe(p)[0], dep: p.deporte || 'futbol', liga: nombreDe(p), mercado: p.mercado, manual: !!p.manual,
-          local: p.local || eq[0] || '', visita: p.visitante || eq[1] || '', hora: hora.trim(), momio: calc.decs[i] ? americano(calc.decs[i]) : '' };
+          local: p.local || eq[0] || '', visita: p.visitante || eq[1] || '', hora: hora.trim(),
+          momio: (calc.grupos || []).some(function (g) { return g.idx.indexOf(i) >= 0; }) ? '' : calc.decs[i] ? americano(calc.decs[i]) : '' };
       }),
+      grupos: (calc.grupos || []).map(function (g) { return { idx: g.idx, momio: g.dec ? americano(g.dec) : '' }; }),
       momio: calc.tipo !== 'directas' && calc.dec ? americano(calc.dec) : null,
       apuesta: calc.apuesta ? dinero(calc.apuesta) : null, total: calc.pago ? dinero(calc.pago) : null,
       nivel: { clave: GZ.nivel, e: niv.e, n: niv.n }, sgp: calc.tipo === 'parlay' && !!calc.sgp
@@ -3120,9 +3149,15 @@
   }
 
   /* SGP: la segunda linea (equipos, liga, hora, bandera y deporte) una sola vez, mas grande, arriba de las selecciones */
-  function partidoArriba(c, p, y, cortas) {
+  function partidoArriba(c, p, y, cortas, momio) {
     var liga = ligaDe(p), partes = lineaDos(c, p, cortas[liga] ? LIGA_CORTA[liga] : liga), t2 = 42;
-    while (t2 > 20 && partes.mide(t2) > 975 - 118) { t2 -= 0.5; }
+    if (momio) {                       // parlay con SGP: el momio del SGP en su caja azul, a la derecha del partido
+      var g = c.createLinearGradient(0, y - 4, 0, y + 57); g.addColorStop(0, C.azul[0]); g.addColorStop(1, C.azul[1]);
+      c.fillStyle = g; redondo(c, 866, y - 4, 107, 61, 14); c.fill();
+      var tm = 35; while (tm > 24 && ancho(c, momio, tm) > 95) { tm -= 1; }
+      T(c, momio, 922.5, y + 38, tm, '#ffffff', 'center');
+    }
+    while (t2 > 20 && partes.mide(t2) > (momio ? 846 : 975) - 118) { t2 -= 0.5; }
     var e = t2 / 33, base = y + 44, xx = 118;
     partes.forEach(function (q) {
       if (q.esp) { xx += q.esp * e; return; }
@@ -3131,6 +3166,19 @@
       xx += T(c, q.t, xx, base, t2 * q.k, q.c);
     });
     c.fillStyle = C.separa; c.fillRect(118, y + 70, 857, 3);
+  }
+  /* parlay con SGP: [{sgp, picks, momio}] en el orden de la jugada (cada SGP donde va su primera seleccion) */
+  function bloquesGZ(D) {
+    var en = {}, hecho = {}, out = [];
+    D.grupos.forEach(function (g) { g.idx.forEach(function (i) { en[i] = g; }); });
+    D.picks.forEach(function (p, i) {
+      var g = en[i];
+      if (!g) { out.push({ sgp: false, picks: [p] }); return; }
+      if (hecho[g.idx[0]]) { return; }
+      hecho[g.idx[0]] = true;
+      out.push({ sgp: true, picks: g.idx.map(function (j) { return D.picks[j]; }), momio: g.momio });
+    });
+    return out;
   }
   /* una seleccion del SGP: la raya verde, el mercado y su momio si lo tiene (el partido ya va arriba) */
   function filaSGP(c, p, y, raya) {
@@ -3161,6 +3209,13 @@
       .filter(function (k) { return k[1]; });
     var n = D.picks.length, arriba2 = !!D.sgp && SGP_ARRIBA, PASO = arriba2 ? 112 : 170;
     var py = diaAbajo + 63, f0 = py + 33 + (arriba2 ? 98 : 0), ul = f0 + (n - 1) * PASO, fin = arriba2 ? 95 : 147;
+    /* parlay con SGP (30/11/2026): cada SGP con su partido arriba (98) y sus selecciones (112 c/u); las demas, 170 */
+    var bloques = !arriba2 && D.grupos && D.grupos.length ? bloquesGZ(D) : null;
+    if (bloques) {
+      var alto = 0;
+      bloques.forEach(function (b) { alto += b.sgp ? 98 + 112 * b.picks.length : 170; });
+      ul = py + 33 + alto - (bloques[bloques.length - 1].sgp ? 112 : 170); fin = bloques[bloques.length - 1].sgp ? 95 : 147;
+    }
     var ty = ul + fin, by = cols.length ? ty + 130 : ul + fin, pb = by + 86, H = pb + 266;
     c.canvas.width = W; c.canvas.height = H;
     c.fillStyle = C.fondo; c.fillRect(0, 0, W, H);
@@ -3184,6 +3239,14 @@
     if (arriba2) {                                            // SGP: el partido arriba y debajo sus selecciones
       partidoArriba(c, D.picks[0], py + 33, cortas);
       D.picks.forEach(function (p, i) { filaSGP(c, p, f0 + i * PASO, i < n - 1); });
+    } else if (bloques) {
+      var yb = py + 33;
+      bloques.forEach(function (b, bi) {
+        if (!b.sgp) { fila(c, b.picks[0], yb, cortas); yb += 170; return; }
+        partidoArriba(c, b.picks[0], yb, cortas, b.momio || '');
+        yb += 98;
+        b.picks.forEach(function (p, j) { filaSGP(c, p, yb, j < b.picks.length - 1 || bi < bloques.length - 1); yb += 112; });
+      });
     } else {
       D.picks.forEach(function (p, i) { fila(c, p, f0 + i * PASO, cortas); });
     }
@@ -3390,7 +3453,7 @@
       (signo === '+' ? '+' : '−') + '</button><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" ' + attrs +
       ' value="' + esc(valor || '') + '" placeholder="momio" aria-label="Momio"></span>';
   }
-  function pataPropiaGZ(x, i, c) {
+  function pataPropiaGZ(x, i, c, enSgp) {
     var p = x.pick, dep = deporteDe(p);
     var campo = function (t, html, clase) { return '<label' + (clase ? ' class="' + clase + '"' : '') + '><span>' + t + '</span>' + html + '</label>'; };
     var texto = function (k, ph, tipo) {
@@ -3416,7 +3479,7 @@
       campo('Fecha', texto('fecha', '', 'date')) +
       campo('Hora', texto('hora', '', 'time')) +
       campo('Tu apuesta', texto('mercado', 'ej. Yankees gana, Más de 8.5 carreras'), 'ancho') + '</div>' +
-      '<div class="gz-pata-datos"><label class="gz-campo"><span>' + (c.sgp ? 'Momio (opcional)' : 'Momio') + '</span>' + cajaMomio(x.signo, x.momio, 'data-gz="momio"', 'gz-signo') + '</label>' +
+      '<div class="gz-pata-datos"><label class="gz-campo"><span>' + (c.sgp || enSgp ? 'Momio (opcional)' : 'Momio') + '</span>' + cajaMomio(x.signo, x.momio, 'data-gz="momio"', 'gz-signo') + '</label>' +
       (c.tipo === 'directas' ? '<label class="gz-campo"><span>Apuesta</span><span class="gz-caja"><i>$</i><input type="text" inputmode="decimal" autocomplete="off" ' +
         'data-gz="apuesta-pata" value="' + esc(x.apuesta || '') + '" placeholder="' + esc(GZ.apuesta || '500') + '" aria-label="Apuesta de esta selección"></span></label>' +
         '<span class="gz-pata-gana" data-gz-out="pata-gana"></span>' : '') + '</div>' +
@@ -3425,19 +3488,19 @@
       '<label class="gz-campo"><span>Probabilidad</span><span class="gz-caja"><input type="text" inputmode="decimal" autocomplete="off" data-gm="prob" value="' +
       esc(p.pTxt || '') + '" placeholder="ej. 75" aria-label="Probabilidad en porcentaje"><i class="gz-pct">%</i></span></label></details></li>';
   }
-  function pataGZ(x, i, c) {
+  function pataGZ(x, i, c, enSgp) {
     if (x.manual) { return pataPropiaGZ(x, i, c); }
     var p = x.pick, repetido = GZ.patas.filter(function (y) { return y.pick.partido === p.partido; }).length > 1;
     return '<li class="gz-pata" data-id="' + esc(x.id) + '"><div class="gz-pata-cab">' + (GZ.patas.length > 1 ? '<span class="gz-num">' + (i + 1) + '</span>' : '') +
       '<div class="gz-pata-txt"><b>' + mkHTML(p) + '</b><small>' + bandera(p.bandera) + ' ' + esc(p.partido) + ' · 📅 ' + esc(cuando(p)) + '</small></div>' +
       '<button type="button" class="gz-quitar gz-despues" data-accion="gz-para-despues" aria-label="Guardar para después" title="Guardar para después">🔖</button>' +
       '<button type="button" class="gz-quitar" data-accion="gz-quitar" aria-label="Quitar de la jugada">✕</button></div>' +
-      '<div class="gz-pata-datos"><label class="gz-campo"><span>' + (c.sgp ? 'Momio (opcional)' : 'Momio') + '</span>' + cajaMomio(x.signo, x.momio, 'data-gz="momio"', 'gz-signo') + '</label>' +
+      '<div class="gz-pata-datos"><label class="gz-campo"><span>' + (c.sgp || enSgp ? 'Momio (opcional)' : 'Momio') + '</span>' + cajaMomio(x.signo, x.momio, 'data-gz="momio"', 'gz-signo') + '</label>' +
       (c.tipo === 'directas' ? '<label class="gz-campo"><span>Apuesta</span><span class="gz-caja"><i>$</i><input type="text" inputmode="decimal" autocomplete="off" ' +
         'data-gz="apuesta-pata" value="' + esc(x.apuesta || '') + '" placeholder="' + esc(GZ.apuesta || '500') + '" aria-label="Apuesta de esta selección"></span></label>' +
         '<span class="gz-pata-gana" data-gz-out="pata-gana"></span>' : '') +
       (p.cuota ? '<small class="gz-justo" data-gz-out="justo" data-cuota="' + esc(p.cuota) + '"></small>' : '') + '</div>' +
-      (repetido && c.tipo === 'parlay' && !c.sgp ? '<p class="gz-aviso">🧩 Otra selección es del mismo partido: en Playdoit esas van juntas como SGP. ' +
+      (repetido && c.tipo === 'parlay' && !c.sgp && !enSgp ? '<p class="gz-aviso">🧩 Otra selección es del mismo partido: en Playdoit esas van juntas como SGP. ' +
         'El momio final escríbelo con ✏️ Ajustar.</p>' : '') + '</li>';
   }
   function panelGZ() {
@@ -3451,13 +3514,31 @@
     }
     if (P.length > 1) {
       h += '<div class="conmutador gz-tipo" role="group" aria-label="Tipo de jugada">' +
-        '<button type="button" data-accion="gz-tipo" data-tipo="parlay" aria-pressed="' + (c.tipo === 'parlay') + '">' + (sgpDe(P) ? '🧩 SGP' : '🔗 Parlay') + '</button>' +
+        '<button type="button" data-accion="gz-tipo" data-tipo="parlay" aria-pressed="' + (c.tipo === 'parlay') + '">' + (sgpDe(P) ? '🧩 SGP' : conSGP(P) ? '🔗 Parlay + 🧩 SGP' : '🔗 Parlay') + '</button>' +
         '<button type="button" data-accion="gz-tipo" data-tipo="directas" aria-pressed="' + (c.tipo === 'directas') + '">🎯 Directas</button></div>';
       if (c.sgp) {
         h += '<p class="criterio gz-sgp">🧩 Las ' + P.length + ' son del mismo partido: van juntas como SGP. Ármalo en Playdoit y escribe abajo el momio que te dé.</p>';
       }
     }
-    h += '<ol class="gz-patas">' + P.map(function (x, i) { return pataGZ(x, i, c); }).join('') + '</ol>';
+    if (c.grupos && c.grupos.length) {
+      h += '<p class="criterio gz-sgp">🧩 Las selecciones del mismo partido van juntas como un SGP: escribe el momio que te dé Playdoit al armarlo ' +
+        'y se multiplica con el de las demás.</p>';
+      var hechas = {};
+      h += '<ol class="gz-patas">' + P.map(function (x, i) {
+        if (hechas[i]) { return ''; }
+        var g = c.grupos.filter(function (y) { return y.idx.indexOf(i) >= 0; })[0];
+        if (!g) { return pataGZ(x, i, c); }
+        g.idx.forEach(function (j) { hechas[j] = true; });
+        var sg = (GZ.sgps || {})[g.k] || {};
+        return '<li class="gz-grupo"><div class="gz-grupo-cab">🧩 SGP · ' + esc(x.pick.partido || '') + ' <span class="cuenta">' + plural(g.idx.length, 'selección', 'selecciones') +
+          '</span></div><ol class="gz-patas">' + g.idx.map(function (j) { return pataGZ(P[j], j, c, true); }).join('') + '</ol>' +
+          '<div class="gz-fila gz-grupo-momio"><span>📈 Momio del SGP</span><span class="gz-fin">' +
+          cajaMomio(sg.signo || '+', sg.valor || '', 'data-gz="sgp" data-k="' + esc(g.k) + '"', 'gz-signo-sgp') + '</span></div>' +
+          '<small class="gz-nota">El que te da Playdoit al armar estas ' + g.idx.length + ' juntas.</small></li>';
+      }).join('') + '</ol>';
+    } else {
+      h += '<ol class="gz-patas">' + P.map(function (x, i) { return pataGZ(x, i, c); }).join('') + '</ol>';
+    }
     h += '<div class="gz-totales">';
     if (c.tipo === 'parlay' && c.sgp) {
       h += '<div class="gz-fila"><span>📈 Momio del SGP</span><span class="gz-fin">' +
@@ -3521,6 +3602,8 @@
         el.textContent = c.sgp ? 'El que te da Playdoit al armar el SGP: por ser del mismo partido no es la multiplicación' +
           (c.calculado ? ' (multiplicando saldría ' + americano(c.calculado) + ')' : '') + '.'
           : GZ.total ? 'Ajustado a mano' + (c.calculado ? ' · con los momios de cada selección sale ' + americano(c.calculado) : '')
+          : c.grupos && c.grupos.length ? (c.completos ? 'Calculado con el momio del SGP y el de las demás selecciones.'
+            : 'Escribe el momio del SGP y el de las demás selecciones para calcularlo.')
           : c.completos ? 'Calculado con el momio de cada selección.' : 'Escribe el momio de cada selección para calcularlo.';
       } else if (k === 'pago') { el.textContent = dinero(c.pago); }
       else if (k === 'utilidad') { el.textContent = c.utilidad ? 'Utilidad +' + dinero(c.utilidad) + ' sobre ' + dinero(c.apuesta) : ''; }
@@ -3739,7 +3822,7 @@
   }
   function limpiarGZ() {
     fpVer = false;
-    GZ.patas = []; GZ.total = null; GZ.hechos = null; GZ.ids = null; GZ.guardado = null; guardarGZ();
+    GZ.patas = []; GZ.total = null; GZ.hechos = null; GZ.ids = null; GZ.guardado = null; GZ.sgps = {}; guardarGZ();
     $$('.gz-item').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
     pintarPanelGZ();
   }
@@ -3863,7 +3946,7 @@
         (p.hora ? ' · ' + esc(p.hora) : '');
     }).join(' / ');
     return '<article class="hs pm" data-sel="' + esc(s.id) + '" data-sem="' + esc(s._sem) + '"><div class="pm-txt"><b>' + fCorta(s.fecha) + ' · ' +
-      (s.tipo === 'parlay' ? (sgpDe(s.patas) ? '🧩 SGP de ' : '🔗 Parlay de ') + s.patas.length + ': ' : '') + patas + '</b><small>' + info + ' · ' + niv.e + ' ' + niv.t +
+      (s.tipo === 'parlay' ? (sgpDe(s.patas) ? '🧩 SGP de ' : conSGP(s.patas) ? '🔗 Parlay con 🧩 SGP de ' : '🔗 Parlay de ') + s.patas.length + ': ' : '') + patas + '</b><small>' + info + ' · ' + niv.e + ' ' + niv.t +
       (s.momio ? ' · momio ' + esc(s.momio) : '') + ' ' + persona(s.por) + '</small></div>' +
       (puede ? '<div class="hs-acciones">' + ['ganada', 'perdida', 'nula'].map(function (k) {
         return '<button type="button" class="r-' + k + '" data-accion="gz-hs-resultado" data-res="' + k + '">' + RES[k][0] + ' ' + RES[k][1] + '</button>';
@@ -3975,10 +4058,12 @@
   /* ---------------------------------------------------------------- guardar desde "Armar" */
   function nuevoId() { return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8); }
   function firmaGZ() {
-    return JSON.stringify([GZ.patas.length > 1 ? GZ.tipo : 'directa', GZ.nivel, GZ.apuesta, GZ.total, GZ.patas.map(function (x) {
+    var f = [GZ.patas.length > 1 ? GZ.tipo : 'directa', GZ.nivel, GZ.apuesta, GZ.total, GZ.patas.map(function (x) {
       var p = x.pick;
       return [x.id, x.signo, x.momio, x.apuesta, x.manual ? [p.deporte, p.bandera, p.nombre, p.partido, p.mercado, p.fecha, p.hora] : 0];
-    })]);
+    })];
+    if (GZ.sgps && Object.keys(GZ.sgps).length) { f.push(GZ.sgps); }        // el momio de cada SGP dentro del parlay
+    return JSON.stringify(f);
   }
   /* una jugada = una seleccion del dia; las directas se guardan cada una por separado */
   function seleccionesDeGZ() {
@@ -4046,7 +4131,7 @@
     var st = estadoSel(s, mapas), niv = NIVELES[s.nivel] || NIVELES.fuerte;
     var puede = s.por === Editor.persona || Editor.persona === 'picksin';
     return '<article class="hs r-' + st.e + '" data-sel="' + esc(s.id) + '" data-sem="' + esc(s._sem) + '">' +
-      '<div class="hs-cab"><b>' + (s.tipo === 'parlay' ? (sgpDe(s.patas) ? '🧩 SGP · ' : '🔗 Parlay · ') + s.patas.length : '🎯 Directa') + '</b>' +
+      '<div class="hs-cab"><b>' + (s.tipo === 'parlay' ? (sgpDe(s.patas) ? '🧩 SGP · ' : conSGP(s.patas) ? '🔗 Parlay con 🧩 SGP · ' : '🔗 Parlay · ') + s.patas.length : '🎯 Directa') + '</b>' +
       (nDia > 1 ? '<span class="chip neutro">' + iDia + ' de ' + nDia + ' del día</span>' : '') +
       '<span class="chip n-' + esc(s.nivel) + '">' + niv.e + ' ' + niv.t + '</span>' + persona(s.por) + '</div>' +
       '<div class="hs-res">' + RES[st.e][0] + ' ' + RES[st.e][1] + (st.auto ? ' <small>según la auditoría</small>' : '') + '</div>' +
@@ -4239,7 +4324,7 @@
     yy += 16;
     if (pintar) {
       letra(c, 800, 17); espaciado(c, 2); c.fillStyle = REP.VERDE;
-      c.fillText(s.tipo === 'parlay' ? (sgpDe(s.patas) ? 'SGP · ' : 'PARLAY · ') + s.patas.length : 'DIRECTA', x + P, yy + 26);
+      c.fillText(s.tipo === 'parlay' ? (sgpDe(s.patas) ? 'SGP · ' : conSGP(s.patas) ? 'PARLAY CON SGP · ' : 'PARLAY · ') + s.patas.length : 'DIRECTA', x + P, yy + 26);
       espaciado(c, 0);
       if (s.momio) {
         letra(c, 900, 22);
@@ -4389,7 +4474,7 @@
         var e = estadoSel(s, mapas).e, niv = NIVELES[s.nivel] || NIVELES.fuerte, neto = netoSel(s, e);
         return '<tr class="r-' + e + '"><td class="rep-dia">' + fCorta(s.fecha) + '</td><td><span class="rep-res">' + RES[e][0] + ' ' + RES[e][1] + '</span></td>' +
           '<td class="num neto ' + (neto > 0 ? 'mas' : neto < 0 ? 'menos' : '') + '">' + netoTxt(neto) + '</td><td class="rep-jugada">' +
-          (s.tipo === 'parlay' ? '<b>' + (sgpDe(s.patas) ? '🧩 SGP de ' : '🔗 Parlay de ') + s.patas.length + '</b>' : '') +
+          (s.tipo === 'parlay' ? '<b>' + (sgpDe(s.patas) ? '🧩 SGP de ' : conSGP(s.patas) ? '🔗 Parlay con 🧩 SGP de ' : '🔗 Parlay de ') + s.patas.length + '</b>' : '') +
           s.patas.map(function (p) { return '<span>' + deporteDe(p)[0] + ' ' + esc(mkTexto(p, null, true)) + '</span>'; }).join('') + '</td>' +
           '<td>' + niv.e + ' ' + niv.t + '</td><td class="num">' + esc(s.momio || '—') + '</td><td class="num">' + (s.apuesta ? dinero(s.apuesta) : '—') + '</td></tr>';
       }).join('') +
@@ -5029,6 +5114,14 @@
       guardarGZ();
       if ($('#gz-lista')) { $('#gz-lista').innerHTML = listaGZ(); }
     }
+    else if (a === 'gz-signo-sgp') {
+      GZ.sgps = GZ.sgps || {};
+      var inp = t.parentNode.querySelector('[data-gz="sgp"]'), kq = inp ? inp.getAttribute('data-k') : '';
+      var sq = GZ.sgps[kq] = GZ.sgps[kq] || { signo: '+', valor: '' };
+      sq.signo = sq.signo === '+' ? '-' : '+';
+      t.textContent = sq.signo === '+' ? '+' : '−';
+      guardarGZ(); salidasGZ(); renderGZ();
+    }
     else if (a === 'gz-signo' || a === 'gz-signo-total') {
       x = a === 'gz-signo' ? pataDe(t) : (GZ.total = GZ.total || { signo: '+', valor: '' });
       x.signo = x.signo === '+' ? '-' : '+';
@@ -5102,7 +5195,7 @@
     var k = t.getAttribute && t.getAttribute('data-gz');
     if (!k) { return; }
     var v = t.value, m = /^\s*([+\-−–])/.exec(v), signo = null;
-    if ((k === 'momio' || k === 'total') && m) {             // escribieron el signo: pasa al boton
+    if ((k === 'momio' || k === 'total' || k === 'sgp') && m) {             // escribieron el signo: pasa al boton
       signo = m[1] === '+' ? '+' : '-';
       v = v.replace(/^\s*[+\-−–]\s*/, '');
       t.value = v;
@@ -5111,6 +5204,12 @@
     }
     if (k === 'momio') { var x = pataDe(t); x.momio = v; if (signo) { x.signo = signo; } }
     else if (k === 'total') { GZ.total = { signo: signo || (GZ.total ? GZ.total.signo : '+'), valor: v }; }
+    else if (k === 'sgp') {
+      GZ.sgps = GZ.sgps || {};
+      var ks = t.getAttribute('data-k'), sg = GZ.sgps[ks] = GZ.sgps[ks] || { signo: '+', valor: '' };
+      sg.valor = v;
+      if (signo) { sg.signo = signo; }
+    }
     else if (k === 'apuesta') {
       GZ.apuesta = v;
       $$('[data-gz="apuesta-pata"]').forEach(function (i) { i.placeholder = v || '500'; });
