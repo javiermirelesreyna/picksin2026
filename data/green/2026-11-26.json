@@ -1,6 +1,6 @@
 {
  "semana": "2026-11-26",
- "actualizado": "2026-12-01T02:43:16.298Z",
+ "actualizado": "2026-12-01T21:45:41.303Z",
  "selecciones": [
   {
    "id": "mwy8kkqp-bgro3n",
@@ -409,6 +409,51 @@
    "resultado": "ganada",
    "resuelto_por": "picksin",
    "resuelto": "2026-12-01T02:43:16.298Z"
+  },
+  {
+   "id": "mx587drg-6npomg",
+   "fecha": "2026-12-01",
+   "tipo": "parlay",
+   "nivel": "superfuerte",
+   "momio": "-110",
+   "dec": 1.9091,
+   "apuesta": 1000,
+   "pago": 1909.0909,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "basquetbol",
+     "bandera": "🇺🇸",
+     "nombre": "NBA",
+     "partido": "Houston Rockets vs Toronto Raptors",
+     "mercado": "Puntos del local más de 104.5",
+     "fecha": "2026-12-01",
+     "hora": "19:30",
+     "momio": "-260",
+     "dec": 1.3846,
+     "p": 0.765,
+     "archivo": "nba-2026-12-01",
+     "sa": "2026-11-26"
+    },
+    {
+     "manual": false,
+     "deporte": "basquetbol",
+     "bandera": "🇺🇸",
+     "nombre": "NBA",
+     "partido": "Houston Rockets vs Toronto Raptors",
+     "mercado": "Puntos del visitante en el 1er cuarto menos de 29.5 (anotará 30: no)",
+     "fecha": "2026-12-01",
+     "hora": "19:30",
+     "momio": "-330",
+     "dec": 1.303,
+     "p": 0.7578,
+     "archivo": "nba-2026-12-01",
+     "sa": "2026-11-26"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-01T21:45:41.303Z",
+   "resultado": null
   }
  ]
 }
