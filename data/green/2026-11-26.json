@@ -1,6 +1,6 @@
 {
  "semana": "2026-11-26",
- "actualizado": "2026-12-02T22:34:58.037Z",
+ "actualizado": "2026-12-02T22:35:16.273Z",
  "selecciones": [
   {
    "id": "mwy8kkqp-bgro3n",
@@ -453,7 +453,9 @@
    ],
    "por": "picksin",
    "creado": "2026-12-01T21:45:41.303Z",
-   "resultado": null
+   "resultado": "perdida",
+   "resuelto_por": "picksin",
+   "resuelto": "2026-12-02T22:35:16.273Z"
   },
   {
    "id": "mx6hqv88-ifsd51",
