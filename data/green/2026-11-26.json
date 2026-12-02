@@ -1,6 +1,6 @@
 {
  "semana": "2026-11-26",
- "actualizado": "2026-12-02T19:00:34.213Z",
+ "actualizado": "2026-12-02T19:08:34.162Z",
  "selecciones": [
   {
    "id": "mwy8kkqp-bgro3n",
@@ -498,6 +498,36 @@
    ],
    "por": "picksin",
    "creado": "2026-12-02T19:00:34.213Z",
+   "resultado": null
+  },
+  {
+   "id": "mx6i15m5-2d1pnq",
+   "fecha": "2026-12-02",
+   "tipo": "directa",
+   "nivel": "ultrafuerte",
+   "momio": "+100",
+   "dec": 2,
+   "apuesta": 1500,
+   "pago": 3000,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+     "nombre": "Premier League",
+     "partido": "Manchester City vs Leeds United",
+     "mercado": "Handicap Asiatico Manchester City -1.0",
+     "fecha": "2026-12-02",
+     "hora": "13:30",
+     "momio": "+100",
+     "dec": 2,
+     "p": 0.429,
+     "archivo": "england__premier-j13",
+     "sa": "2026-11-26"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-02T19:08:34.162Z",
    "resultado": null
   }
  ]
