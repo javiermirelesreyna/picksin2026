@@ -1,0 +1,66 @@
+{
+ "semana": "2026-12-03",
+ "actualizado": "2026-12-04T00:13:08.972Z",
+ "selecciones": [
+  {
+   "id": "mx88cqni-zp2xhc",
+   "fecha": "2026-12-03",
+   "tipo": "parlay",
+   "nivel": "superfuerte",
+   "momio": "+108",
+   "dec": 2.08,
+   "apuesta": 1000,
+   "pago": 2080,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇲🇽",
+     "nombre": "Liga MX",
+     "partido": "CF Monterrey vs CD Guadalajara",
+     "mercado": "Under 3.5 Goles",
+     "fecha": "2026-12-03",
+     "hora": "21:00",
+     "momio": "-400",
+     "dec": 1.25,
+     "p": 0.836,
+     "archivo": "mexico__liga-mx-j20",
+     "sa": "2026-11-26"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇲🇽",
+     "nombre": "Liga MX",
+     "partido": "CF Monterrey vs CD Guadalajara",
+     "mercado": "Under 6.5 Corners 1H",
+     "fecha": "2026-12-03",
+     "hora": "21:00",
+     "momio": "-500",
+     "dec": 1.2,
+     "p": 0.817,
+     "archivo": "mexico__liga-mx-j20",
+     "sa": "2026-11-26"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇲🇽",
+     "nombre": "Liga MX",
+     "partido": "CF Monterrey vs CD Guadalajara",
+     "mercado": "Under 6.5 Tarjetas",
+     "fecha": "2026-12-03",
+     "hora": "21:00",
+     "momio": "-350",
+     "dec": 1.2857,
+     "p": 0.915,
+     "archivo": "mexico__liga-mx-j20",
+     "sa": "2026-11-26"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-04T00:13:08.972Z",
+   "resultado": null
+  }
+ ]
+}
