@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-03",
- "actualizado": "2026-12-04T00:13:08.972Z",
+ "actualizado": "2026-12-04T23:18:32.238Z",
  "selecciones": [
   {
    "id": "mx88cqni-zp2xhc",
@@ -60,6 +60,66 @@
    ],
    "por": "picksin",
    "creado": "2026-12-04T00:13:08.972Z",
+   "resultado": null
+  },
+  {
+   "id": "mx9lucvd-fnfbpc",
+   "fecha": "2026-12-04",
+   "tipo": "parlay",
+   "nivel": "fuerte",
+   "momio": "+105",
+   "dec": 2.05,
+   "apuesta": 1000,
+   "pago": 2050,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "hockey",
+     "bandera": "🇺🇸🇨🇦",
+     "nombre": "NHL",
+     "partido": "St. Louis Blues vs Chicago Blackhawks",
+     "mercado": "Goles del visitante más de 1.5",
+     "fecha": "2026-12-04",
+     "hora": "19:00",
+     "momio": "-240",
+     "dec": 1.4167,
+     "p": 0.8025,
+     "archivo": "nhl-2026-12-04",
+     "sa": "2026-12-03"
+    },
+    {
+     "manual": false,
+     "deporte": "hockey",
+     "bandera": "🇺🇸🇨🇦",
+     "nombre": "NHL",
+     "partido": "St. Louis Blues vs Chicago Blackhawks",
+     "mercado": "Goles del partido más de 4.5",
+     "fecha": "2026-12-04",
+     "hora": "19:00",
+     "momio": "-375",
+     "dec": 1.2667,
+     "p": 0.7844,
+     "archivo": "nhl-2026-12-04",
+     "sa": "2026-12-03"
+    },
+    {
+     "manual": false,
+     "deporte": "hockey",
+     "bandera": "🇺🇸🇨🇦",
+     "nombre": "NHL",
+     "partido": "St. Louis Blues vs Chicago Blackhawks",
+     "mercado": "Habrá prórroga: no",
+     "fecha": "2026-12-04",
+     "hora": "19:00",
+     "momio": "-550",
+     "dec": 1.1818,
+     "p": 0.776,
+     "archivo": "nhl-2026-12-04",
+     "sa": "2026-12-03"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-04T23:18:32.238Z",
    "resultado": null
   }
  ]
