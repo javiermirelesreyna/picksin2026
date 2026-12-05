@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-03",
- "actualizado": "2026-12-04T23:42:28.217Z",
+ "actualizado": "2026-12-05T19:37:01.404Z",
  "selecciones": [
   {
    "id": "mx88cqni-zp2xhc",
@@ -123,6 +123,66 @@
    "resultado": null,
    "resuelto_por": "picksin",
    "resuelto": "2026-12-04T23:42:28.217Z"
+  },
+  {
+   "id": "mxatdbq5-uqv6ms",
+   "fecha": "2026-12-05",
+   "tipo": "parlay",
+   "nivel": "fuerte",
+   "momio": "+108",
+   "dec": 2.08,
+   "apuesta": 1000,
+   "pago": 2080,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+     "nombre": "Premier League",
+     "partido": "Brentford vs Manchester City",
+     "mercado": "Handicap Asiatico Manchester City +0.5",
+     "fecha": "2026-12-05",
+     "hora": "14:00",
+     "momio": "-275",
+     "dec": 1.3636,
+     "p": 0.67,
+     "archivo": "england__premier-j14",
+     "sa": "2026-12-03"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+     "nombre": "Premier League",
+     "partido": "Brentford vs Manchester City",
+     "mercado": "Over 1.5 Goles",
+     "fecha": "2026-12-05",
+     "hora": "14:00",
+     "momio": "-600",
+     "dec": 1.1667,
+     "p": 0.81,
+     "archivo": "england__premier-j14",
+     "sa": "2026-12-03"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+     "nombre": "Premier League",
+     "partido": "Brentford vs Manchester City",
+     "mercado": "Over 2.5 Tarjetas",
+     "fecha": "2026-12-05",
+     "hora": "14:00",
+     "momio": "-400",
+     "dec": 1.25,
+     "p": 0.835,
+     "archivo": "england__premier-j14",
+     "sa": "2026-12-03"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-05T19:37:01.404Z",
+   "resultado": null
   }
  ]
 }
