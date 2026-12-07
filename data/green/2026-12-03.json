@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-03",
- "actualizado": "2026-12-05T22:52:50.697Z",
+ "actualizado": "2026-12-07T19:38:06.746Z",
  "selecciones": [
   {
    "id": "mx88cqni-zp2xhc",
@@ -185,6 +185,66 @@
    "resultado": "perdida",
    "resuelto_por": "picksin",
    "resuelto": "2026-12-05T22:52:50.697Z"
+  },
+  {
+   "id": "mxdoaeux-idjfmo",
+   "fecha": "2026-12-07",
+   "tipo": "parlay",
+   "nivel": "superfuerte",
+   "momio": "+100",
+   "dec": 2,
+   "apuesta": 1000,
+   "pago": 2000,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇪🇸",
+     "nombre": "LaLiga",
+     "partido": "Sevilla vs Malaga CF",
+     "mercado": "Handicap Asiatico Sevilla +0.5",
+     "fecha": "2026-12-07",
+     "hora": "14:00",
+     "momio": "-899",
+     "dec": 1.1112,
+     "p": 0.762,
+     "archivo": "spain__laliga-j15",
+     "sa": "2026-12-03"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇪🇸",
+     "nombre": "LaLiga",
+     "partido": "Sevilla vs Malaga CF",
+     "mercado": "Under 2.5 Goles Sevilla",
+     "fecha": "2026-12-07",
+     "hora": "14:00",
+     "momio": "-230",
+     "dec": 1.4348,
+     "p": 0.781,
+     "archivo": "spain__laliga-j15",
+     "sa": "2026-12-03"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇪🇸",
+     "nombre": "LaLiga",
+     "partido": "Sevilla vs Malaga CF",
+     "mercado": "Under 1.5 Goles 1H Sevilla",
+     "fecha": "2026-12-07",
+     "hora": "14:00",
+     "momio": "-400",
+     "dec": 1.25,
+     "p": 0.839,
+     "archivo": "spain__laliga-j15",
+     "sa": "2026-12-03"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-07T19:38:06.746Z",
+   "resultado": null
   }
  ]
 }
