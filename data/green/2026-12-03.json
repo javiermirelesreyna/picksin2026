@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-03",
- "actualizado": "2026-12-07T19:38:06.746Z",
+ "actualizado": "2026-12-08T18:51:09.038Z",
  "selecciones": [
   {
    "id": "mx88cqni-zp2xhc",
@@ -244,6 +244,49 @@
    ],
    "por": "picksin",
    "creado": "2026-12-07T19:38:06.746Z",
+   "resultado": null
+  },
+  {
+   "id": "mxf21x2a-vfy1wk",
+   "fecha": "2026-12-08",
+   "tipo": "parlay",
+   "nivel": "superfuerte",
+   "momio": "+108",
+   "dec": 2.08,
+   "apuesta": 1000,
+   "pago": 2080,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+     "nombre": "Championship",
+     "partido": "West Bromwich Albion vs Cardiff City",
+     "mercado": "West Bromwich Albion gana alguna mitad: Si",
+     "fecha": "2026-12-08",
+     "hora": "13:45",
+     "momio": "-350",
+     "dec": 1.2857,
+     "p": 0.808,
+     "archivo": "england__championship-j20",
+     "sa": "2026-12-03"
+    },
+    {
+     "manual": true,
+     "deporte": "futbol",
+     "bandera": "🇪🇺",
+     "nombre": "Uefa champions league",
+     "partido": "Napoli vs Brugge",
+     "mercado": "Under 4 goles",
+     "fecha": "2026-12-08",
+     "hora": "14:00",
+     "momio": "-160",
+     "dec": 1.625,
+     "p": null
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-08T18:51:09.038Z",
    "resultado": null
   }
  ]
