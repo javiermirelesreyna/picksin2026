@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-03",
- "actualizado": "2026-12-09T18:05:40.529Z",
+ "actualizado": "2026-12-09T21:58:05.684Z",
  "selecciones": [
   {
    "id": "mx88cqni-zp2xhc",
@@ -292,51 +292,6 @@
    "resultado": "ganada",
    "resuelto_por": "picksin",
    "resuelto": "2026-12-09T03:31:27.832Z"
-  },
-  {
-   "id": "mxgfv9mz-rsy8ah",
-   "fecha": "2026-12-09",
-   "tipo": "parlay",
-   "nivel": "superfuerte",
-   "momio": "+110",
-   "dec": 2.0952,
-   "apuesta": 1000,
-   "pago": 2095.2381,
-   "patas": [
-    {
-     "manual": false,
-     "deporte": "futbol",
-     "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-     "nombre": "Championship",
-     "partido": "Southampton vs Burnley",
-     "mercado": "Southampton gana alguna mitad: Si",
-     "fecha": "2026-12-09",
-     "hora": "14:00",
-     "momio": "-300",
-     "dec": 1.3333,
-     "p": 0.796,
-     "archivo": "england__championship-j20",
-     "sa": "2026-12-03"
-    },
-    {
-     "manual": false,
-     "deporte": "futbol",
-     "bandera": "🇪🇺",
-     "nombre": "UEFA Champions League",
-     "partido": "LASK vs Fenerbahçe",
-     "mercado": "Under 2.5 Offsides Fenerbahçe",
-     "fecha": "2026-12-09",
-     "hora": "14:00",
-     "momio": "-175",
-     "dec": 1.5714,
-     "p": 0.811,
-     "archivo": "europe__champions-j6",
-     "sa": "2026-12-03"
-    }
-   ],
-   "por": "picksin",
-   "creado": "2026-12-09T18:05:40.529Z",
-   "resultado": null
   }
  ]
 }
