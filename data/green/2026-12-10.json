@@ -1,0 +1,66 @@
+{
+ "semana": "2026-12-10",
+ "actualizado": "2026-12-10T19:26:51.521Z",
+ "selecciones": [
+  {
+   "id": "mxhy7i51-rjtbpa",
+   "fecha": "2026-12-10",
+   "tipo": "parlay",
+   "nivel": "superfuerte",
+   "momio": "+114",
+   "dec": 2.14,
+   "apuesta": 1000,
+   "pago": 2140,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇪🇺",
+     "nombre": "UEFA Europa League",
+     "partido": "Benfica vs OFI Crete",
+     "mercado": "1 (Benfica) con PA",
+     "fecha": "2026-12-10",
+     "hora": "14:00",
+     "momio": "-1000",
+     "dec": 1.1,
+     "p": 0.746,
+     "archivo": "europe__europa-j6",
+     "sa": "2026-12-10"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇪🇺",
+     "nombre": "UEFA Europa League",
+     "partido": "Benfica vs OFI Crete",
+     "mercado": "Under 5.5 Goles",
+     "fecha": "2026-12-10",
+     "hora": "14:00",
+     "momio": "-433",
+     "dec": 1.2309,
+     "p": 0.91,
+     "archivo": "europe__europa-j6",
+     "sa": "2026-12-10"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇪🇺",
+     "nombre": "UEFA Europa League",
+     "partido": "Benfica vs OFI Crete",
+     "mercado": "Over 2.5 Tarjetas",
+     "fecha": "2026-12-10",
+     "hora": "14:00",
+     "momio": "-220",
+     "dec": 1.4545,
+     "p": 0.851,
+     "archivo": "europe__europa-j6",
+     "sa": "2026-12-10"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-10T19:26:51.521Z",
+   "resultado": null
+  }
+ ]
+}
