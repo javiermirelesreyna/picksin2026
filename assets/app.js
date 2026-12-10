@@ -1423,7 +1423,7 @@
     if ((r = /^H[aá]ndicap Asi[aá]tico ([\u0001\u0002]) ([+-]\d+(?:\.\d+)?)$/i.exec(s))) { return ['Hándicap asiático ' + r[2], lado(r[1])]; }
     if ((r = /^H[aá]ndicap (.+?) ([\u0001\u0002]) ([+-]\d+(?:\.\d+)?)$/i.exec(s))) { return ['Hándicap ' + r[3], tipo(r[1]) + ' ' + lado(r[2])]; }
     if ((r = /^Carrera a (\d+) (.+?): (.+)$/i.exec(s))) { return ['Carrera a ' + r[1] + ' ' + tipo(r[2]), lado(r[3])]; }
-    if ((r = /^[12] \(([\u0001\u0002])\) con PA$/i.exec(s))) { return ['Gana con PA', lado(r[1])]; }
+    if ((r = /^[12] \(([\u0001\u0002])\) con PA$/i.exec(s))) { return ['Gana', lado(r[1])]; }      // el PA va incluido: basta con 'gana local' (Javier, 10/12/2026)
     if (/^X \(Empate\)$/i.test(s)) { return ['Empate', '']; }
     if ((r = /^Porter[ií]a a cero(.*?) ([\u0001\u0002]): (Si|No)$/i.exec(s))) { return ['Portería a cero' + tipo(r[1]), lado(r[2]) + ': ' + siNo(r[3])]; }
     if ((r = /^Ambas mitades (Over|Under) (\d+(?:\.\d+)?) (.+?): (Si|No)$/i.exec(s))) { return ['Ambas mitades ' + r[1] + ' ' + r[2], tipo(r[3]) + ': ' + siNo(r[4])]; }
