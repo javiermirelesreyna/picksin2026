@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-10",
- "actualizado": "2026-12-10T19:26:51.521Z",
+ "actualizado": "2026-12-11T01:49:14.874Z",
  "selecciones": [
   {
    "id": "mxhy7i51-rjtbpa",
@@ -60,6 +60,81 @@
    ],
    "por": "picksin",
    "creado": "2026-12-10T19:26:51.521Z",
+   "resultado": null
+  },
+  {
+   "id": "mxibvao9-17kkgo",
+   "fecha": "2026-12-10",
+   "tipo": "parlay",
+   "nivel": "fuerte",
+   "momio": "+320",
+   "dec": 4.2,
+   "apuesta": 1000,
+   "pago": 4200,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇲🇽",
+     "nombre": "Liga MX",
+     "partido": "Cruz Azul vs CD Guadalajara",
+     "mercado": "Cruz Azul gana alguna mitad: Si",
+     "fecha": "2026-12-10",
+     "hora": "20:00",
+     "momio": "-150",
+     "dec": 1.6667,
+     "p": 0.525,
+     "archivo": "mexico__liga-mx-j22",
+     "sa": "2026-12-10"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇲🇽",
+     "nombre": "Liga MX",
+     "partido": "Cruz Azul vs CD Guadalajara",
+     "mercado": "Cruz Azul gana Corners (1x2)",
+     "fecha": "2026-12-10",
+     "hora": "20:00",
+     "momio": "-133",
+     "dec": 1.7519,
+     "p": 0.554,
+     "archivo": "mexico__liga-mx-j22",
+     "sa": "2026-12-10"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇲🇽",
+     "nombre": "Liga MX",
+     "partido": "Cruz Azul vs CD Guadalajara",
+     "mercado": "Handicap Asiatico Cruz Azul +0.5",
+     "fecha": "2026-12-10",
+     "hora": "20:00",
+     "momio": "-286",
+     "dec": 1.3497,
+     "p": 0.685,
+     "archivo": "mexico__liga-mx-j22",
+     "sa": "2026-12-10"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇲🇽",
+     "nombre": "Liga MX",
+     "partido": "Cruz Azul vs CD Guadalajara",
+     "mercado": "Under 3.5 Goles",
+     "fecha": "2026-12-10",
+     "hora": "20:00",
+     "momio": "-433",
+     "dec": 1.2309,
+     "p": 0.834,
+     "archivo": "mexico__liga-mx-j22",
+     "sa": "2026-12-10"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-11T01:49:14.874Z",
    "resultado": null
   }
  ]
