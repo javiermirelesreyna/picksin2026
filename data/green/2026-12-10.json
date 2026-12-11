@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-10",
- "actualizado": "2026-12-11T03:55:59.886Z",
+ "actualizado": "2026-12-11T18:39:51.049Z",
  "selecciones": [
   {
    "id": "mxibvao9-17kkgo",
@@ -78,6 +78,51 @@
    "resultado": "ganada",
    "resuelto_por": "picksin",
    "resuelto": "2026-12-11T03:55:59.886Z"
+  },
+  {
+   "id": "mxjbyvuv-ixut3e",
+   "fecha": "2026-12-11",
+   "tipo": "parlay",
+   "nivel": "superfuerte",
+   "momio": "+107",
+   "dec": 2.0739,
+   "apuesta": 1000,
+   "pago": 2073.8636,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇳🇱",
+     "nombre": "Eerste Divisie",
+     "partido": "Jong AZ Alkmaar vs NAC Breda",
+     "mercado": "Under 4.5 Goles",
+     "fecha": "2026-12-11",
+     "hora": "13:00",
+     "momio": "-275",
+     "dec": 1.3636,
+     "p": 0.787,
+     "archivo": "netherlands__eerste-j19",
+     "sa": "2026-12-10"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+     "nombre": "Championship",
+     "partido": "Bolton Wanderers vs Wrexham",
+     "mercado": "Under 12.5 Remates Wrexham",
+     "fecha": "2026-12-11",
+     "hora": "14:00",
+     "momio": "-192",
+     "dec": 1.5208,
+     "p": 0.802,
+     "archivo": "england__championship-j21",
+     "sa": "2026-12-10"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-11T18:39:51.049Z",
+   "resultado": null
   }
  ]
 }
