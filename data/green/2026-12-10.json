@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-10",
- "actualizado": "2026-12-12T17:14:22.001Z",
+ "actualizado": "2026-12-12T23:28:49.856Z",
  "selecciones": [
   {
    "id": "mxibvao9-17kkgo",
@@ -234,6 +234,51 @@
    "resultado": "ganada",
    "resuelto_por": "picksin",
    "resuelto": "2026-12-12T17:13:50.278Z"
+  },
+  {
+   "id": "mxl1qeiv-8drk5t",
+   "fecha": "2026-12-12",
+   "tipo": "parlay",
+   "nivel": "superfuerte",
+   "momio": "-115",
+   "dec": 1.8667,
+   "apuesta": 1000,
+   "pago": 1866.6667,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "basquetbol",
+     "bandera": "🇺🇸",
+     "nombre": "NBA",
+     "partido": "Washington Wizards vs Charlotte Hornets",
+     "mercado": "Puntos del local menos de 114.5",
+     "fecha": "2026-12-12",
+     "hora": "18:00",
+     "momio": "-250",
+     "dec": 1.4,
+     "p": 0.7582,
+     "archivo": "nba-2026-12-12",
+     "sa": "2026-12-10"
+    },
+    {
+     "manual": false,
+     "deporte": "basquetbol",
+     "bandera": "🇺🇸",
+     "nombre": "NBA",
+     "partido": "Miami Heat vs New York Knicks",
+     "mercado": "Puntos del local más de 106.5",
+     "fecha": "2026-12-12",
+     "hora": "19:30",
+     "momio": "-300",
+     "dec": 1.3333,
+     "p": 0.7588,
+     "archivo": "nba-2026-12-12",
+     "sa": "2026-12-10"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-12T23:28:49.856Z",
+   "resultado": null
   }
  ]
 }
