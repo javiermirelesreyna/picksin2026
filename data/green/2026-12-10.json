@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-10",
- "actualizado": "2026-12-12T13:57:06.951Z",
+ "actualizado": "2026-12-12T17:12:02.461Z",
  "selecciones": [
   {
    "id": "mxibvao9-17kkgo",
@@ -167,6 +167,66 @@
    ],
    "por": "picksin",
    "creado": "2026-12-12T13:57:06.951Z",
+   "resultado": null
+  },
+  {
+   "id": "mxko9uy5-j6ct52",
+   "fecha": "2026-12-12",
+   "tipo": "parlay",
+   "nivel": "superfuerte",
+   "momio": "+114",
+   "dec": 2.14,
+   "apuesta": 1000,
+   "pago": 2140,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇪🇸",
+     "nombre": "LaLiga",
+     "partido": "Malaga CF vs FC Barcelona",
+     "mercado": "2 (FC Barcelona) con PA",
+     "fecha": "2026-12-12",
+     "hora": "11:30",
+     "momio": "-750",
+     "dec": 1.1333,
+     "p": 0.795,
+     "archivo": "spain__laliga-j16",
+     "sa": "2026-12-10"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇪🇸",
+     "nombre": "LaLiga",
+     "partido": "Malaga CF vs FC Barcelona",
+     "mercado": "Over 1.5 Tarjetas Malaga CF",
+     "fecha": "2026-12-12",
+     "hora": "11:30",
+     "momio": "-167",
+     "dec": 1.5988,
+     "p": 0.817,
+     "archivo": "spain__laliga-j16",
+     "sa": "2026-12-10"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇪🇸",
+     "nombre": "LaLiga",
+     "partido": "Malaga CF vs FC Barcelona",
+     "mercado": "Over 2.5 Tarjetas",
+     "fecha": "2026-12-12",
+     "hora": "11:30",
+     "momio": "-180",
+     "dec": 1.5556,
+     "p": 0.852,
+     "archivo": "spain__laliga-j16",
+     "sa": "2026-12-10"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-12T17:12:02.461Z",
    "resultado": null
   }
  ]
