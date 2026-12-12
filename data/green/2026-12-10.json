@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-10",
- "actualizado": "2026-12-11T18:39:51.049Z",
+ "actualizado": "2026-12-12T13:57:06.951Z",
  "selecciones": [
   {
    "id": "mxibvao9-17kkgo",
@@ -122,6 +122,51 @@
    ],
    "por": "picksin",
    "creado": "2026-12-11T18:39:51.049Z",
+   "resultado": null
+  },
+  {
+   "id": "mxkhb6zv-smi04v",
+   "fecha": "2026-12-12",
+   "tipo": "parlay",
+   "nivel": "ultrafuerte",
+   "momio": "-110",
+   "dec": 1.912,
+   "apuesta": 1500,
+   "pago": 2868.007,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+     "nombre": "Championship",
+     "partido": "Wolverhampton vs Millwall",
+     "mercado": "Wolverhampton gana Remates al Arco (1x2)",
+     "fecha": "2026-12-12",
+     "hora": "09:00",
+     "momio": "-286",
+     "dec": 1.3497,
+     "p": 0.816,
+     "archivo": "england__championship-j21",
+     "sa": "2026-12-10"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+     "nombre": "Premier League",
+     "partido": "Fulham vs Brentford",
+     "mercado": "Over 3.5 Remates al Arco Fulham",
+     "fecha": "2026-12-12",
+     "hora": "09:00",
+     "momio": "-240",
+     "dec": 1.4167,
+     "p": 0.827,
+     "archivo": "england__premier-j15",
+     "sa": "2026-12-10"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-12T13:57:06.951Z",
    "resultado": null
   }
  ]
