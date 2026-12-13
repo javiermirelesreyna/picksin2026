@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-10",
- "actualizado": "2026-12-12T23:28:49.856Z",
+ "actualizado": "2026-12-13T06:13:51.005Z",
  "selecciones": [
   {
    "id": "mxibvao9-17kkgo",
@@ -278,6 +278,51 @@
    ],
    "por": "picksin",
    "creado": "2026-12-12T23:28:49.856Z",
+   "resultado": null
+  },
+  {
+   "id": "mxlg7a8q-445m0x",
+   "fecha": "2026-12-13",
+   "tipo": "parlay",
+   "nivel": "superfuerte",
+   "momio": "-110",
+   "dec": 1.9091,
+   "apuesta": 1000,
+   "pago": 1909.0909,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇳🇱",
+     "nombre": "Eredivisie",
+     "partido": "PSV Eindhoven vs SC Telstar",
+     "mercado": "Over 1.5 Tarjetas",
+     "fecha": "2026-12-13",
+     "hora": "05:15",
+     "momio": "-275",
+     "dec": 1.3636,
+     "p": 0.843,
+     "archivo": "netherlands__eredivisie-j16",
+     "sa": "2026-12-10"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇮🇹",
+     "nombre": "Serie A",
+     "partido": "Lazio vs AS Roma",
+     "mercado": "Under 7.5 Tarjetas",
+     "fecha": "2026-12-13",
+     "hora": "05:30",
+     "momio": "-250",
+     "dec": 1.4,
+     "p": 0.888,
+     "archivo": "italy__serie-a-j15",
+     "sa": "2026-12-10"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-13T06:13:51.005Z",
    "resultado": null
   }
  ]
