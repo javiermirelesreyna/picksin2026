@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-10",
- "actualizado": "2026-12-16T23:28:33.867Z",
+ "actualizado": "2026-12-16T23:28:37.156Z",
  "selecciones": [
   {
    "id": "mxibvao9-17kkgo",
@@ -279,68 +279,6 @@
    "por": "picksin",
    "creado": "2026-12-13T06:13:51.005Z",
    "resultado": null
-  },
-  {
-   "id": "mxpd80gj-vh364e",
-   "fecha": "2026-12-15",
-   "tipo": "parlay",
-   "nivel": "superfuerte",
-   "momio": "+132",
-   "dec": 2.3233,
-   "apuesta": 1000,
-   "pago": 2323.3333,
-   "patas": [
-    {
-     "manual": false,
-     "deporte": "basquetbol",
-     "bandera": "🇺🇸",
-     "nombre": "NBA",
-     "partido": "Cleveland Cavaliers vs San Antonio Spurs",
-     "mercado": "Puntos del local en la 1ª mitad menos de 60.5",
-     "fecha": "2026-12-15",
-     "hora": "19:00",
-     "momio": "-280",
-     "dec": 1.3571,
-     "p": 0.7718,
-     "archivo": "nba-2026-12-15",
-     "sa": "2026-12-10"
-    },
-    {
-     "manual": false,
-     "deporte": "basquetbol",
-     "bandera": "🇺🇸",
-     "nombre": "NBA",
-     "partido": "Cleveland Cavaliers vs San Antonio Spurs",
-     "mercado": "Puntos del visitante más de 108.5",
-     "fecha": "2026-12-15",
-     "hora": "19:00",
-     "momio": "-275",
-     "dec": 1.3636,
-     "p": 0.8072,
-     "archivo": "nba-2026-12-15",
-     "sa": "2026-12-10"
-    },
-    {
-     "manual": false,
-     "deporte": "hockey",
-     "bandera": "🇺🇸🇨🇦",
-     "nombre": "NHL",
-     "partido": "Nashville Predators vs Seattle Kraken",
-     "mercado": "Goles del visitante menos de 4.5",
-     "fecha": "2026-12-15",
-     "hora": "19:00",
-     "momio": "-750",
-     "dec": 1.1333,
-     "p": 0.921,
-     "archivo": "nhl-2026-12-15",
-     "sa": "2026-12-10"
-    }
-   ],
-   "por": "picksin",
-   "creado": "2026-12-16T00:01:31.543Z",
-   "resultado": null,
-   "resuelto_por": "picksin",
-   "resuelto": "2026-12-16T23:28:33.867Z"
   },
   {
    "id": "mxqrg9gx-05ob0f",
