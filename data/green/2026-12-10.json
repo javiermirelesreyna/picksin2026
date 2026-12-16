@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-10",
- "actualizado": "2026-12-16T00:01:31.543Z",
+ "actualizado": "2026-12-16T23:27:37.701Z",
  "selecciones": [
   {
    "id": "mxibvao9-17kkgo",
@@ -338,6 +338,51 @@
    ],
    "por": "picksin",
    "creado": "2026-12-16T00:01:31.543Z",
+   "resultado": null
+  },
+  {
+   "id": "mxqrg9gx-05ob0f",
+   "fecha": "2026-12-16",
+   "tipo": "parlay",
+   "nivel": "superfuerte",
+   "momio": "+101",
+   "dec": 2.014,
+   "apuesta": 1000,
+   "pago": 2013.986,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "basquetbol",
+     "bandera": "🇺🇸",
+     "nombre": "NBA",
+     "partido": "Toronto Raptors vs San Antonio Spurs",
+     "mercado": "Puntos del visitante más de 104.5",
+     "fecha": "2026-12-16",
+     "hora": "18:30",
+     "momio": "-220",
+     "dec": 1.4545,
+     "p": 0.732,
+     "archivo": "nba-2026-12-16",
+     "sa": "2026-12-10"
+    },
+    {
+     "manual": false,
+     "deporte": "basquetbol",
+     "bandera": "🇺🇸",
+     "nombre": "NBA",
+     "partido": "Houston Rockets vs Milwaukee Bucks",
+     "mercado": "Puntos del visitante menos de 112.5",
+     "fecha": "2026-12-16",
+     "hora": "19:30",
+     "momio": "-260",
+     "dec": 1.3846,
+     "p": 0.7654,
+     "archivo": "nba-2026-12-16",
+     "sa": "2026-12-10"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-16T23:27:37.701Z",
    "resultado": null
   }
  ]
