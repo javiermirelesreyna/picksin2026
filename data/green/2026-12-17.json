@@ -1,0 +1,64 @@
+{
+ "semana": "2026-12-17",
+ "actualizado": "2026-12-17T23:19:55.324Z",
+ "selecciones": [
+  {
+   "id": "mxs6m6c5-0nsggc",
+   "fecha": "2026-12-17",
+   "tipo": "parlay",
+   "nivel": "fuerte",
+   "momio": "+155",
+   "dec": 2.5511,
+   "apuesta": 1000,
+   "pago": 2551.1111,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "basquetbol",
+     "bandera": "🇺🇸",
+     "nombre": "NBA",
+     "partido": "Indiana Pacers vs Portland Trail Blazers",
+     "mercado": "Puntos del partido menos de 235.5",
+     "fecha": "2026-12-17",
+     "hora": "18:00",
+     "momio": "-228",
+     "dec": 1.4386,
+     "p": 0.7057,
+     "archivo": "nba-2026-12-17",
+     "sa": "2026-12-17"
+    },
+    {
+     "manual": false,
+     "deporte": "basquetbol",
+     "bandera": "🇺🇸",
+     "nombre": "NBA",
+     "partido": "Philadelphia 76ers vs Dallas Mavericks",
+     "mercado": "Puntos del visitante en el 1er cuarto más de 24.5 (anotará 25: sí)",
+     "fecha": "2026-12-17",
+     "hora": "18:00",
+     "momio": "-250",
+     "dec": 1.4,
+     "p": 0.7515,
+     "archivo": "nba-2026-12-17",
+     "sa": "2026-12-17"
+    },
+    {
+     "manual": true,
+     "deporte": "americano",
+     "bandera": "🇺🇸",
+     "nombre": "NFL",
+     "partido": "Los Angeles Chargers vs San Francisco 49ers",
+     "mercado": "Hándicap -3 49ers",
+     "fecha": "2026-12-17",
+     "hora": "19:15",
+     "momio": "-375",
+     "dec": 1.2667,
+     "p": null
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-17T23:19:55.324Z",
+   "resultado": null
+  }
+ ]
+}
