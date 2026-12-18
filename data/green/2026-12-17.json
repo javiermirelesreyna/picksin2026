@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-17",
- "actualizado": "2026-12-18T19:05:05.724Z",
+ "actualizado": "2026-12-18T22:56:36.730Z",
  "selecciones": [
   {
    "id": "mxs6m6c5-0nsggc",
@@ -135,6 +135,66 @@
    ],
    "por": "picksin",
    "creado": "2026-12-18T19:05:05.724Z",
+   "resultado": null
+  },
+  {
+   "id": "mxtl83qk-uos82u",
+   "fecha": "2026-12-18",
+   "tipo": "parlay",
+   "nivel": "fuerte",
+   "momio": "+126",
+   "dec": 2.2582,
+   "apuesta": 1000,
+   "pago": 2258.247,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "basquetbol",
+     "bandera": "🇺🇸",
+     "nombre": "NBA",
+     "partido": "Washington Wizards vs New York Knicks",
+     "mercado": "Puntos de la 1ª mitad menos de 120.5",
+     "fecha": "2026-12-18",
+     "hora": "18:00",
+     "momio": "-303",
+     "dec": 1.33,
+     "p": 0.8364,
+     "archivo": "nba-2026-12-18",
+     "sa": "2026-12-17"
+    },
+    {
+     "manual": false,
+     "deporte": "basquetbol",
+     "bandera": "🇺🇸",
+     "nombre": "NBA",
+     "partido": "Brooklyn Nets vs Orlando Magic",
+     "mercado": "Puntos del local en la 1ª mitad menos de 58.5",
+     "fecha": "2026-12-18",
+     "hora": "18:30",
+     "momio": "-330",
+     "dec": 1.303,
+     "p": 0.7895,
+     "archivo": "nba-2026-12-18",
+     "sa": "2026-12-17"
+    },
+    {
+     "manual": false,
+     "deporte": "basquetbol",
+     "bandera": "🇺🇸",
+     "nombre": "NBA",
+     "partido": "Milwaukee Bucks vs Phoenix Suns",
+     "mercado": "Puntos del visitante en el 1er cuarto menos de 34.5 (anotará 35: no)",
+     "fecha": "2026-12-18",
+     "hora": "19:00",
+     "momio": "-330",
+     "dec": 1.303,
+     "p": 0.8507,
+     "archivo": "nba-2026-12-18",
+     "sa": "2026-12-17"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-18T22:56:36.730Z",
    "resultado": null
   }
  ]
