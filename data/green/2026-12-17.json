@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-17",
- "actualizado": "2026-12-18T03:09:53.138Z",
+ "actualizado": "2026-12-18T19:05:05.724Z",
  "selecciones": [
   {
    "id": "mxs6m6c5-0nsggc",
@@ -61,6 +61,81 @@
    "resultado": "ganada",
    "resuelto_por": "picksin",
    "resuelto": "2026-12-18T03:09:53.138Z"
+  },
+  {
+   "id": "mxtcydfa-7wm794",
+   "fecha": "2026-12-18",
+   "tipo": "parlay",
+   "nivel": "fuerte",
+   "momio": "+139",
+   "dec": 2.3931,
+   "apuesta": 1000,
+   "pago": 2393.1147,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇩🇪",
+     "nombre": "Bundesliga",
+     "partido": "FC Bayern Muenchen vs SV Werder Bremen",
+     "mercado": "1 (FC Bayern Muenchen) con PA",
+     "fecha": "2026-12-18",
+     "hora": "13:30",
+     "momio": "-400",
+     "dec": 1.25,
+     "p": 0.785,
+     "archivo": "germany__bundesliga-j14",
+     "sa": "2026-12-17"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇩🇪",
+     "nombre": "Bundesliga",
+     "partido": "FC Bayern Muenchen vs SV Werder Bremen",
+     "mercado": "SV Werder Bremen marca en ambas mitades: No",
+     "fecha": "2026-12-18",
+     "hora": "13:30",
+     "momio": "-600",
+     "dec": 1.1667,
+     "p": 0.848,
+     "archivo": "germany__bundesliga-j14",
+     "sa": "2026-12-17"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇮🇹",
+     "nombre": "Serie B",
+     "partido": "Hellas Verona vs Cremonese",
+     "mercado": "Hellas Verona gana Remates (1x2)",
+     "fecha": "2026-12-18",
+     "hora": "13:30",
+     "momio": "-286",
+     "dec": 1.3497,
+     "p": 0.788,
+     "archivo": "italy__serie-b-j18",
+     "sa": "2026-12-17"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇮🇹",
+     "nombre": "Serie A",
+     "partido": "Lecce vs Inter",
+     "mercado": "Over 1.5 Tarjetas",
+     "fecha": "2026-12-18",
+     "hora": "13:45",
+     "momio": "-333",
+     "dec": 1.3003,
+     "p": 0.838,
+     "archivo": "italy__serie-a-j16",
+     "sa": "2026-12-17"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-18T19:05:05.724Z",
+   "resultado": null
   }
  ]
 }
