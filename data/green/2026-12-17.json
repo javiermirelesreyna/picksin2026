@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-17",
- "actualizado": "2026-12-19T03:11:40.191Z",
+ "actualizado": "2026-12-19T17:08:40.968Z",
  "selecciones": [
   {
    "id": "mxs6m6c5-0nsggc",
@@ -200,6 +200,51 @@
    "resultado": "ganada",
    "resuelto_por": "picksin",
    "resuelto": "2026-12-19T03:11:40.191Z"
+  },
+  {
+   "id": "mxuo8hww-fkukx0",
+   "fecha": "2026-12-19",
+   "tipo": "parlay",
+   "nivel": "superfuerte",
+   "momio": "+136",
+   "dec": 2.3644,
+   "apuesta": 1000,
+   "pago": 2364.425,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇪🇸",
+     "nombre": "LaLiga 2",
+     "partido": "Burgos Club de Futbol vs Girona FC",
+     "mercado": "Burgos Club de Futbol marca: Si",
+     "fecha": "2026-12-19",
+     "hora": "11:30",
+     "momio": "-286",
+     "dec": 1.3497,
+     "p": 0.816,
+     "archivo": "spain__laliga2-j19",
+     "sa": "2026-12-17"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇧🇪",
+     "nombre": "Jupiler Pro League",
+     "partido": "Lommel SK vs RAAL La Louviere",
+     "mercado": "Lommel SK gana alguna mitad: Si",
+     "fecha": "2026-12-19",
+     "hora": "13:45",
+     "momio": "-133",
+     "dec": 1.7519,
+     "p": 0.688,
+     "archivo": "belgium__pro-league-j15",
+     "sa": "2026-12-17"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-19T17:08:40.968Z",
+   "resultado": null
   }
  ]
 }
