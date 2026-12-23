@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-17",
- "actualizado": "2026-12-22T22:34:19.216Z",
+ "actualizado": "2026-12-23T23:37:53.321Z",
  "selecciones": [
   {
    "id": "mxs6m6c5-0nsggc",
@@ -244,81 +244,6 @@
    ],
    "por": "picksin",
    "creado": "2026-12-19T17:08:40.968Z",
-   "resultado": null
-  },
-  {
-   "id": "mxza6t9p-6gwcui",
-   "fecha": "2026-12-22",
-   "tipo": "parlay",
-   "nivel": "fuerte",
-   "momio": "+229",
-   "dec": 3.2875,
-   "apuesta": 1000,
-   "pago": 3287.454,
-   "patas": [
-    {
-     "manual": false,
-     "deporte": "basquetbol",
-     "bandera": "🇺🇸",
-     "nombre": "NBA",
-     "partido": "Washington Wizards vs Toronto Raptors",
-     "mercado": "Puntos de la 1ª mitad más de 101.5",
-     "fecha": "2026-12-22",
-     "hora": "18:00",
-     "momio": "-303",
-     "dec": 1.33,
-     "p": 0.786,
-     "archivo": "nba-2026-12-22",
-     "sa": "2026-12-17"
-    },
-    {
-     "manual": false,
-     "deporte": "basquetbol",
-     "bandera": "🇺🇸",
-     "nombre": "NBA",
-     "partido": "Oklahoma City Thunder vs Detroit Pistons",
-     "mercado": "Puntos del visitante menos de 114.5",
-     "fecha": "2026-12-22",
-     "hora": "19:00",
-     "momio": "-240",
-     "dec": 1.4167,
-     "p": 0.746,
-     "archivo": "nba-2026-12-22",
-     "sa": "2026-12-17"
-    },
-    {
-     "manual": false,
-     "deporte": "hockey",
-     "bandera": "🇺🇸🇨🇦",
-     "nombre": "NHL",
-     "partido": "Minnesota Wild vs Los Angeles Kings",
-     "mercado": "Goles del visitante más de 1.5",
-     "fecha": "2026-12-22",
-     "hora": "19:00",
-     "momio": "-330",
-     "dec": 1.303,
-     "p": 0.8147,
-     "archivo": "nhl-2026-12-22",
-     "sa": "2026-12-17"
-    },
-    {
-     "manual": false,
-     "deporte": "basquetbol",
-     "bandera": "🇺🇸",
-     "nombre": "NBA",
-     "partido": "Golden State Warriors vs Dallas Mavericks",
-     "mercado": "Puntos de la 1ª mitad menos de 122.5",
-     "fecha": "2026-12-22",
-     "hora": "21:30",
-     "momio": "-295",
-     "dec": 1.339,
-     "p": 0.829,
-     "archivo": "nba-2026-12-22",
-     "sa": "2026-12-17"
-    }
-   ],
-   "por": "picksin",
-   "creado": "2026-12-22T22:34:19.216Z",
    "resultado": null
   }
  ]
