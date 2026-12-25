@@ -1,0 +1,51 @@
+{
+ "semana": "2026-12-24",
+ "actualizado": "2026-12-25T22:21:42.923Z",
+ "selecciones": [
+  {
+   "id": "my3k2606-d632pz",
+   "fecha": "2026-12-25",
+   "tipo": "parlay",
+   "nivel": "superfuerte",
+   "momio": "+104",
+   "dec": 2.044,
+   "apuesta": 1000,
+   "pago": 2043.956,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "basquetbol",
+     "bandera": "🇺🇸",
+     "nombre": "NBA",
+     "partido": "Minnesota Timberwolves vs Oklahoma City Thunder",
+     "mercado": "Puntos del local en la 1ª mitad menos de 61.5",
+     "fecha": "2026-12-25",
+     "hora": "19:00",
+     "momio": "-210",
+     "dec": 1.4762,
+     "p": 0.786,
+     "archivo": "nba-2026-12-25",
+     "sa": "2026-12-24"
+    },
+    {
+     "manual": false,
+     "deporte": "americano",
+     "bandera": "🇺🇸",
+     "nombre": "NFL",
+     "partido": "Seattle Seahawks vs Los Angeles Rams",
+     "mercado": "Puntos de la 1ª mitad más de 15.5",
+     "fecha": "2026-12-25",
+     "hora": "19:15",
+     "momio": "-260",
+     "dec": 1.3846,
+     "p": 0.7341,
+     "archivo": "nfl-2026-12-25",
+     "sa": "2026-12-24"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-25T22:21:42.923Z",
+   "resultado": null
+  }
+ ]
+}
