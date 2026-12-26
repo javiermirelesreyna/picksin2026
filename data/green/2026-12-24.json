@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-24",
- "actualizado": "2026-12-25T22:21:42.923Z",
+ "actualizado": "2026-12-26T05:00:21.503Z",
  "selecciones": [
   {
    "id": "my3k2606-d632pz",
@@ -45,6 +45,66 @@
    ],
    "por": "picksin",
    "creado": "2026-12-25T22:21:42.923Z",
+   "resultado": null
+  },
+  {
+   "id": "my3yat9d-4ctc1y",
+   "fecha": "2026-12-26",
+   "tipo": "parlay",
+   "nivel": "fuerte",
+   "momio": "+148",
+   "dec": 2.4793,
+   "apuesta": 1000,
+   "pago": 2479.3388,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+     "nombre": "Championship",
+     "partido": "Bolton Wanderers vs Burnley",
+     "mercado": "Over 3.5 Remates al Arco Bolton Wanderers",
+     "fecha": "2026-12-26",
+     "hora": "06:30",
+     "momio": "-275",
+     "dec": 1.3636,
+     "p": 0.808,
+     "archivo": "england__championship-j23",
+     "sa": "2026-12-24"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+     "nombre": "Premier League",
+     "partido": "Fulham vs Brighton & Hove Albion",
+     "mercado": "Over 2.5 Remates al Arco Fulham",
+     "fecha": "2026-12-26",
+     "hora": "09:00",
+     "momio": "-275",
+     "dec": 1.3636,
+     "p": 0.836,
+     "archivo": "england__premier-j17",
+     "sa": "2026-12-24"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+     "nombre": "Premiership Escocesa",
+     "partido": "Dundee FC vs St. Mirren",
+     "mercado": "Over 0.5 Goles 1H",
+     "fecha": "2026-12-26",
+     "hora": "09:00",
+     "momio": "-300",
+     "dec": 1.3333,
+     "p": 0.808,
+     "archivo": "scotland__premiership-j20",
+     "sa": "2026-12-24"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-26T05:00:21.503Z",
    "resultado": null
   }
  ]
