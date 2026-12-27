@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-24",
- "actualizado": "2026-12-26T15:47:40.247Z",
+ "actualizado": "2026-12-27T05:27:03.574Z",
  "selecciones": [
   {
    "id": "my3k2606-d632pz",
@@ -107,6 +107,51 @@
    ],
    "por": "picksin",
    "creado": "2026-12-26T05:00:21.503Z",
+   "resultado": null
+  },
+  {
+   "id": "my5ep1gp-y3egxb",
+   "fecha": "2026-12-27",
+   "tipo": "parlay",
+   "nivel": "superfuerte",
+   "momio": "-107",
+   "dec": 1.9318,
+   "apuesta": 1000,
+   "pago": 1931.8182,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+     "nombre": "Premier League",
+     "partido": "Coventry City vs Chelsea",
+     "mercado": "Over 2.5 Remates al Arco Coventry City",
+     "fecha": "2026-12-27",
+     "hora": "08:00",
+     "momio": "-275",
+     "dec": 1.3636,
+     "p": 0.808,
+     "archivo": "england__premier-j17",
+     "sa": "2026-12-24"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+     "nombre": "Premier League",
+     "partido": "Manchester United vs Nottingham Forest",
+     "mercado": "Manchester United gana Remates (1x2)",
+     "fecha": "2026-12-27",
+     "hora": "10:30",
+     "momio": "-240",
+     "dec": 1.4167,
+     "p": 0.814,
+     "archivo": "england__premier-j17",
+     "sa": "2026-12-24"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-27T05:27:03.574Z",
    "resultado": null
   }
  ]
