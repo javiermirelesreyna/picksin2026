@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-24",
- "actualizado": "2026-12-27T19:11:05.928Z",
+ "actualizado": "2026-12-27T21:48:27.542Z",
  "selecciones": [
   {
    "id": "my3k2606-d632pz",
@@ -157,6 +157,51 @@
    "resultado": "ganada",
    "resuelto_por": "picksin",
    "resuelto": "2026-12-27T19:11:05.928Z"
+  },
+  {
+   "id": "my6dr084-mypqxj",
+   "fecha": "2026-12-27",
+   "tipo": "parlay",
+   "nivel": "fuerte",
+   "momio": "-112",
+   "dec": 1.8936,
+   "apuesta": 1000,
+   "pago": 1893.5574,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "basquetbol",
+     "bandera": "🇺🇸",
+     "nombre": "NBA",
+     "partido": "Cleveland Cavaliers vs Washington Wizards",
+     "mercado": "Puntos de la 1ª mitad menos de 122.5",
+     "fecha": "2026-12-27",
+     "hora": "17:00",
+     "momio": "-238",
+     "dec": 1.4202,
+     "p": 0.801,
+     "archivo": "nba-2026-12-27",
+     "sa": "2026-12-24"
+    },
+    {
+     "manual": false,
+     "deporte": "hockey",
+     "bandera": "🇺🇸🇨🇦",
+     "nombre": "NHL",
+     "partido": "New York Islanders vs Ottawa Senators",
+     "mercado": "Goles del local más de 1.5",
+     "fecha": "2026-12-27",
+     "hora": "18:00",
+     "momio": "-300",
+     "dec": 1.3333,
+     "p": 0.8223,
+     "archivo": "nhl-2026-12-27",
+     "sa": "2026-12-24"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-27T21:48:27.542Z",
+   "resultado": null
   }
  ]
 }
