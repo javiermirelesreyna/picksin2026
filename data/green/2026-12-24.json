@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-24",
- "actualizado": "2026-12-29T01:22:35.031Z",
+ "actualizado": "2026-12-29T17:54:52.391Z",
  "selecciones": [
   {
    "id": "my3k2606-d632pz",
@@ -204,6 +204,66 @@
    "resultado": "ganada",
    "resuelto_por": "picksin",
    "resuelto": "2026-12-29T01:22:35.031Z"
+  },
+  {
+   "id": "my90afpa-2hxf4t",
+   "fecha": "2026-12-29",
+   "tipo": "parlay",
+   "nivel": "fuerte",
+   "momio": "+117",
+   "dec": 2.1691,
+   "apuesta": 1000,
+   "pago": 2169.0809,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+     "nombre": "Premier League",
+     "partido": "Tottenham Hotspur vs Brighton & Hove Albion",
+     "mercado": "Under 6.5 Corners 1H",
+     "fecha": "2026-12-29",
+     "hora": "13:30",
+     "momio": "-400",
+     "dec": 1.25,
+     "p": 0.823,
+     "archivo": "england__premier-j18",
+     "sa": "2026-12-24"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+     "nombre": "Championship",
+     "partido": "Bristol City vs Stoke City",
+     "mercado": "Over 2.5 Remates al Arco Bristol City",
+     "fecha": "2026-12-29",
+     "hora": "13:45",
+     "momio": "-350",
+     "dec": 1.2857,
+     "p": 0.814,
+     "archivo": "england__championship-j24",
+     "sa": "2026-12-24"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+     "nombre": "Championship",
+     "partido": "West Bromwich Albion vs Preston North End",
+     "mercado": "Under 3.5 Remates al Arco Preston North End",
+     "fecha": "2026-12-29",
+     "hora": "13:45",
+     "momio": "-286",
+     "dec": 1.3497,
+     "p": 0.824,
+     "archivo": "england__championship-j24",
+     "sa": "2026-12-24"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-29T17:54:52.391Z",
+   "resultado": null
   }
  ]
 }
