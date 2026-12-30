@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-24",
- "actualizado": "2026-12-29T17:54:52.391Z",
+ "actualizado": "2026-12-30T00:11:03.084Z",
  "selecciones": [
   {
    "id": "my3k2606-d632pz",
@@ -263,6 +263,51 @@
    ],
    "por": "picksin",
    "creado": "2026-12-29T17:54:52.391Z",
+   "resultado": null
+  },
+  {
+   "id": "my9dq78m-tjan5h",
+   "fecha": "2026-12-29",
+   "tipo": "parlay",
+   "nivel": "fuerte",
+   "momio": "-118",
+   "dec": 1.8462,
+   "apuesta": 1000,
+   "pago": 1846.1538,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "basquetbol",
+     "bandera": "🇺🇸",
+     "nombre": "NBA",
+     "partido": "Memphis Grizzlies vs San Antonio Spurs",
+     "mercado": "Puntos del local menos de 114.5",
+     "fecha": "2026-12-29",
+     "hora": "19:00",
+     "momio": "-300",
+     "dec": 1.3333,
+     "p": 0.7692,
+     "archivo": "nba-2026-12-29",
+     "sa": "2026-12-24"
+    },
+    {
+     "manual": false,
+     "deporte": "basquetbol",
+     "bandera": "🇺🇸",
+     "nombre": "NBA",
+     "partido": "Oklahoma City Thunder vs Milwaukee Bucks",
+     "mercado": "Puntos del visitante menos de 112.5",
+     "fecha": "2026-12-29",
+     "hora": "19:00",
+     "momio": "-260",
+     "dec": 1.3846,
+     "p": 0.7582,
+     "archivo": "nba-2026-12-29",
+     "sa": "2026-12-24"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-30T00:11:03.084Z",
    "resultado": null
   }
  ]
