@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-24",
- "actualizado": "2026-12-30T03:24:25.758Z",
+ "actualizado": "2026-12-30T18:59:31.360Z",
  "selecciones": [
   {
    "id": "my3k2606-d632pz",
@@ -313,6 +313,66 @@
    "resultado": "ganada",
    "resuelto_por": "picksin",
    "resuelto": "2026-12-30T03:24:25.758Z"
+  },
+  {
+   "id": "myai1e8r-putvto",
+   "fecha": "2026-12-30",
+   "tipo": "parlay",
+   "nivel": "fuerte",
+   "momio": "+140",
+   "dec": 2.3994,
+   "apuesta": 1000,
+   "pago": 2399.3784,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+     "nombre": "Premiership Escocesa",
+     "partido": "Hibernian vs St. Mirren",
+     "mercado": "Under 6.5 Remates al Arco Hibernian",
+     "fecha": "2026-12-30",
+     "hora": "13:45",
+     "momio": "-300",
+     "dec": 1.3333,
+     "p": 0.843,
+     "archivo": "scotland__premiership-j21",
+     "sa": "2026-12-24"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+     "nombre": "Premiership Escocesa",
+     "partido": "St. Johnstone vs Heart of Midlothian",
+     "mercado": "Heart of Midlothian gana Remates al Arco (1x2)",
+     "fecha": "2026-12-30",
+     "hora": "13:45",
+     "momio": "-286",
+     "dec": 1.3497,
+     "p": 0.821,
+     "archivo": "scotland__premiership-j21",
+     "sa": "2026-12-24"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+     "nombre": "Premier League",
+     "partido": "Aston Villa vs Liverpool FC",
+     "mercado": "Under 4.5 Goles",
+     "fecha": "2026-12-30",
+     "hora": "14:15",
+     "momio": "-300",
+     "dec": 1.3333,
+     "p": 0.811,
+     "archivo": "england__premier-j18",
+     "sa": "2026-12-24"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-30T18:59:31.360Z",
+   "resultado": null
   }
  ]
 }
