@@ -1,0 +1,66 @@
+{
+ "semana": "2026-12-31",
+ "actualizado": "2026-12-31T22:56:43.208Z",
+ "selecciones": [
+  {
+   "id": "myc5y9c5-zrqyyh",
+   "fecha": "2026-12-31",
+   "tipo": "parlay",
+   "nivel": "fuerte",
+   "momio": "+119",
+   "dec": 2.1907,
+   "apuesta": 1000,
+   "pago": 2190.7083,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "basquetbol",
+     "bandera": "🇺🇸",
+     "nombre": "NBA",
+     "partido": "New Orleans Pelicans vs Los Angeles Lakers",
+     "mercado": "Puntos del local en la 1ª mitad menos de 58.5",
+     "fecha": "2026-12-31",
+     "hora": "19:00",
+     "momio": "-260",
+     "dec": 1.3846,
+     "p": 0.7642,
+     "archivo": "nba-2026-12-31",
+     "sa": "2026-12-31"
+    },
+    {
+     "manual": false,
+     "deporte": "basquetbol",
+     "bandera": "🇺🇸",
+     "nombre": "NBA",
+     "partido": "New Orleans Pelicans vs Los Angeles Lakers",
+     "mercado": "Puntos del visitante en el 1er cuarto menos de 34.5 (anotará 35: no)",
+     "fecha": "2026-12-31",
+     "hora": "19:00",
+     "momio": "-300",
+     "dec": 1.3333,
+     "p": 0.8346,
+     "archivo": "nba-2026-12-31",
+     "sa": "2026-12-31"
+    },
+    {
+     "manual": false,
+     "deporte": "americano",
+     "bandera": "🇺🇸",
+     "nombre": "NFL",
+     "partido": "Cincinnati Bengals vs Baltimore Ravens",
+     "mercado": "Hándicap local -2.5",
+     "fecha": "2026-12-31",
+     "hora": "19:15",
+     "momio": "-513",
+     "dec": 1.1949,
+     "p": 0.618,
+     "archivo": "nfl-2026-12-31",
+     "sa": "2026-12-31"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2026-12-31T22:56:43.208Z",
+   "resultado": null
+  }
+ ]
+}
