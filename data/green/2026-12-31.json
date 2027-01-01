@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-31",
- "actualizado": "2027-01-01T18:14:33.283Z",
+ "actualizado": "2027-01-01T18:21:37.786Z",
  "selecciones": [
   {
    "id": "mycxusl3-1hpisu",
@@ -60,66 +60,6 @@
    ],
    "por": "picksin",
    "creado": "2027-01-01T11:57:51.991Z",
-   "resultado": null
-  },
-  {
-   "id": "mydbak24-zca0wh",
-   "fecha": "2027-01-01",
-   "tipo": "parlay",
-   "nivel": "fuerte",
-   "momio": "-101",
-   "dec": 1.9884,
-   "apuesta": 1000,
-   "pago": 1988.3611,
-   "patas": [
-    {
-     "manual": false,
-     "deporte": "hockey",
-     "bandera": "🇺🇸🇨🇦",
-     "nombre": "NHL",
-     "partido": "Nashville Predators vs Florida Panthers",
-     "mercado": "Goles del partido más de 4.5",
-     "fecha": "2027-01-01",
-     "hora": "13:00",
-     "momio": "-425",
-     "dec": 1.2353,
-     "p": 0.8423,
-     "archivo": "nhl-2027-01-01",
-     "sa": "2026-12-31"
-    },
-    {
-     "manual": false,
-     "deporte": "hockey",
-     "bandera": "🇺🇸🇨🇦",
-     "nombre": "NHL",
-     "partido": "Chicago Blackhawks vs Boston Bruins",
-     "mercado": "Goles del local más de 1.5",
-     "fecha": "2027-01-01",
-     "hora": "14:00",
-     "momio": "-425",
-     "dec": 1.2353,
-     "p": 0.813,
-     "archivo": "nhl-2027-01-01",
-     "sa": "2026-12-31"
-    },
-    {
-     "manual": false,
-     "deporte": "basquetbol",
-     "bandera": "🇺🇸",
-     "nombre": "NBA",
-     "partido": "Milwaukee Bucks vs Philadelphia 76ers",
-     "mercado": "Puntos del visitante en el 1er cuarto menos de 34.5 (anotará 35: no)",
-     "fecha": "2027-01-01",
-     "hora": "19:00",
-     "momio": "-330",
-     "dec": 1.303,
-     "p": 0.8372,
-     "archivo": "nba-2027-01-01",
-     "sa": "2026-12-31"
-    }
-   ],
-   "por": "picksin",
-   "creado": "2027-01-01T18:13:58.602Z",
    "resultado": null
   }
  ]
