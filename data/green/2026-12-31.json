@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-31",
- "actualizado": "2027-01-01T18:22:42.968Z",
+ "actualizado": "2027-01-02T01:46:56.365Z",
  "selecciones": [
   {
    "id": "mydblsmb-zcdh63",
@@ -60,7 +60,9 @@
    ],
    "por": "picksin",
    "creado": "2027-01-01T18:22:42.968Z",
-   "resultado": null
+   "resultado": "ganada",
+   "resuelto_por": "picksin",
+   "resuelto": "2027-01-02T01:46:56.365Z"
   }
  ]
 }
