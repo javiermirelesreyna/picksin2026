@@ -1,6 +1,6 @@
 {
  "semana": "2026-12-31",
- "actualizado": "2027-01-02T01:46:56.365Z",
+ "actualizado": "2027-01-02T02:24:00.264Z",
  "selecciones": [
   {
    "id": "mydblsmb-zcdh63",
@@ -63,6 +63,51 @@
    "resultado": "ganada",
    "resuelto_por": "picksin",
    "resuelto": "2027-01-02T01:46:56.365Z"
+  },
+  {
+   "id": "mydssq3i-y7yylv",
+   "fecha": "2027-01-02",
+   "tipo": "parlay",
+   "nivel": "ultrafuerte",
+   "momio": "+110",
+   "dec": 2.0952,
+   "apuesta": 1500,
+   "pago": 3142.8571,
+   "patas": [
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+     "nombre": "Premiership Escocesa",
+     "partido": "Falkirk FC vs Hibernian",
+     "mercado": "Porteria a cero Hibernian: No",
+     "fecha": "2027-01-02",
+     "hora": "09:00",
+     "momio": "-300",
+     "dec": 1.3333,
+     "p": 0.809,
+     "archivo": "scotland__premiership-j22",
+     "sa": "2026-12-31"
+    },
+    {
+     "manual": false,
+     "deporte": "futbol",
+     "bandera": "🇪🇸",
+     "nombre": "LaLiga",
+     "partido": "Levante UD vs Valencia",
+     "mercado": "Levante UD gana Remates (1x2)",
+     "fecha": "2027-01-02",
+     "hora": "09:15",
+     "momio": "-175",
+     "dec": 1.5714,
+     "p": 0.821,
+     "archivo": "spain__laliga-j18",
+     "sa": "2026-12-31"
+    }
+   ],
+   "por": "picksin",
+   "creado": "2027-01-02T02:24:00.264Z",
+   "resultado": null
   }
  ]
 }
